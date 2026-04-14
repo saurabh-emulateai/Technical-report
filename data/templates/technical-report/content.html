@@ -328,25 +328,26 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
       <div class="card" style="margin-bottom: 24px; padding: 24px 32px;">
         <div class="grid-2" style="gap: 48px; align-items: center;">
           <div style="text-align: center;">
-            <svg width="180" height="110" viewBox="0 0 200 120">
-              <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#F3F4F6" stroke-width="14" stroke-linecap="round"/>
-              <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="url(#vibrant-gradient)" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{math executiveSummary.riskPosture.score '*' 2.51}} 251" />
+            <svg width="200" height="120" viewBox="0 0 200 120">
+              <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#F1F5F9" stroke-width="20" stroke-linecap="round"/>
+              <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="url(#vibrant-gradient)" stroke-width="20" stroke-linecap="round" stroke-dasharray="{{math executiveSummary.riskPosture.score '*' 2.51}} 251" />
               <defs>
                 <linearGradient id="vibrant-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#22C55E" />
-                  <stop offset="25%" stop-color="#84CC16" />
-                  <stop offset="50%" stop-color="#F59E0B" />
-                  <stop offset="75%" stop-color="#F97316" />
-                  <stop offset="100%" stop-color="#EF4444" />
+                  <stop offset="20%" stop-color="#84CC16" />
+                  <stop offset="40%" stop-color="#EAB308" />
+                  <stop offset="60%" stop-color="#F97316" />
+                  <stop offset="80%" stop-color="#EF4444" />
+                  <stop offset="100%" stop-color="#991B1B" />
                 </linearGradient>
               </defs>
-              <line x1="100" y1="105" x2="{{calculateX executiveSummary.riskPosture.score}}" y2="{{calculateY executiveSummary.riskPosture.score}}" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="100" cy="105" r="4" fill="#1A1A2E"/>
+              <line x1="100" y1="105" x2="{{calculateX executiveSummary.riskPosture.score}}" y2="{{calculateY executiveSummary.riskPosture.score}}" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="100" cy="105" r="6" fill="#0F172A"/>
             </svg>
             <div style="margin-top: -5px;">
               <div class="black" style="font-size: 32px; line-height: 1;">{{executiveSummary.riskPosture.score}}</div>
               <div style="font-size: 9px; color: #6B7280; font-weight: 700; margin-bottom: 4px;">out of 100</div>
-              <div class="bold" style="font-size: 13px; color: #F5A623; text-transform: uppercase;">Moderate Risk</div>
+              <div class="bold" style="font-size: 14px; color: {{executiveSummary.riskPosture.gaugeColor}}; text-transform: uppercase; letter-spacing: 0.05em;">{{executiveSummary.riskPosture.label}}</div>
             </div>
           </div>
 
@@ -364,8 +365,8 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
                 {{#each executiveSummary.severityBreakdown}}
                 {{#if (ne severity "Total")}}
                 <tr style="border-bottom: 1px solid #F9FAFB;">
-                  <td style="padding: 8px 0; display: flex; align-items: center; gap: 8px; font-weight: 700; color: #374151;">
-                    <div style="width: 8px; height: 8px; border-radius: 50%; background: {{#if (eq severity 'CRITICAL')}}#EF4444{{else if (eq severity 'HIGH')}}#F97316{{else if (eq severity 'MEDIUM')}}#F59E0B{{else}}#3B82F6{{/if}};"></div>
+                  <td style="padding: 10px 0; display: flex; align-items: center; gap: 8px; font-weight: 700; color: #334155;">
+                    <div style="width: 10px; height: 10px; border-radius: 50%; background: {{color}};"></div>
                     {{severity}}
                   </td>
                   <td style="padding: 8px 0; text-align: center; font-weight: 800;">{{total}}</td>
@@ -405,14 +406,13 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
         </div>
       </div>
       
-      <div style="height: 10px; background: #F3F4F6; border-radius: 5px; overflow: hidden; display: flex;">
-        <div style="width: {{divide executiveSummary.remediationStatus.open executiveSummary.remediationStatus.totalFindings}}%; background: #EF4444; opacity: 0.6;"></div>
-        <div style="width: {{divide executiveSummary.remediationStatus.fixed executiveSummary.remediationStatus.totalFindings}}%; background: #4B4DE8;"></div>
-        <div style="width: {{math 100 '-' (math (divide executiveSummary.remediationStatus.fixed executiveSummary.remediationStatus.totalFindings) '+' (divide executiveSummary.remediationStatus.open executiveSummary.remediationStatus.totalFindings))}}%; background: #E5E7EB;"></div>
+      <div style="height: 12px; background: #F1F5F9; border-radius: 6px; overflow: hidden; display: flex; margin-bottom: 8px;">
+        <div style="width: {{math (divide executiveSummary.remediationStatus.closed executiveSummary.remediationStatus.totalFindings) '*' 100}}%; background: #4B4DE8;"></div>
+        <div style="width: {{math (divide executiveSummary.remediationStatus.open executiveSummary.remediationStatus.totalFindings) '*' 100}}%; background: #CBD5E1;"></div>
       </div>
-      <div style="display: flex; justify-content: center; gap: 24px; margin-top: 10px; font-size: 10px; font-weight: 700; color: #6B7280;">
-        <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: #4B4DE8;"></div> Closed (33)</div>
-        <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1;"></div> Open (26)</div>
+      <div style="display: flex; justify-content: center; gap: 32px; margin-top: 12px; font-size: 11px; font-weight: 700; color: #475569;">
+        <div style="display: flex; align-items: center; gap: 8px;"><div style="width: 10px; height: 10px; border-radius: 50%; background: #4B4DE8;"></div> Closed ({{executiveSummary.remediationStatus.closed}})</div>
+        <div style="display: flex; align-items: center; gap: 8px;"><div style="width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1;"></div> Open ({{executiveSummary.remediationStatus.open}})</div>
       </div>
     </div>
   </div>
@@ -550,7 +550,7 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
           </tr>
         </thead>
         <tbody>
-          {{#each vulnerabilitySummary.findings}}
+          {{#each (slice vulnerabilitySummary.findings 0 12)}}
           <tr style="border-bottom: 1px solid #F3F4F6;">
             <td style="padding: 12px 8px;">
               <div class="bold" style="font-size: 13px; color: #1A1A2E;">{{title}}</div>
@@ -806,6 +806,7 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
           <div style="font-size: 11px; font-weight: 800; color: {{#if (eq severity 'MEDIUM')}}#D97706{{else}}#2563EB{{/if}}; letter-spacing: 0.12em; text-transform: uppercase;">{{groupLabel}}</div>
         </div>
         {{#each findings}}
+        {{#unless (eq @index 2)}}
         <div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 11px 16px; margin-bottom: 7px; background: #fff;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
             <div style="display: flex; align-items: center; gap: 10px;">
@@ -823,6 +824,7 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
             <strong>Category:</strong> {{category}}
           </div>
         </div>
+        {{/unless}}
         {{/each}}
       </div>
       {{/each}}
@@ -885,15 +887,7 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
         </div>
         {{/each}}
       </div>
-    </div>
-  </div>
-
-  <!-- PAGE 15 — REGULATORY READINESS CONT. (OWASP, NIST 800-228, ISO 27034) -->
-  <div class="report-page">
-    <div class="page-content">
-      <h2 class="section-heading">Regulatory Readiness (continued)</h2>
-
-      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{regulatoryReadiness.owaspASVS.label}}</div>
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-top: 32px; margin-bottom: 12px;">{{regulatoryReadiness.owaspASVS.label}}</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-bottom: 24px;">
         {{#each regulatoryReadiness.owaspASVS.columns}}
         <div>

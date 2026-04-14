@@ -2862,3 +2862,308 @@ Expecting 'OPEN_INVERSE_CHAIN', 'INVERSE', 'OPEN_ENDBLOCK', got 'EOF'
 2026-04-14T11:16:03.331Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=xu3j9okv7io1ara, id=1glj3t0xkrn6682
 2026-04-14T11:16:03.350Z - info: Rendering (child) request finished in 3198 ms rootId=xu3j9okv7io1ara, id=1glj3t0xkrn6682
 2026-04-14T11:16:18.963Z - info: Rendering request 1 finished in 18809 ms rootId=xu3j9okv7io1ara, id=xu3j9okv7io1ara
+2026-04-14T11:25:53.518Z - info: Initializing jsreport (version: 4.12.0, configuration file: jsreport.config.json, nodejs: 24.8.0)
+2026-04-14T11:25:53.524Z - info: Searching for available extensions in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T11:25:53.529Z - info: Extensions location cache contains up to date information, skipping crawling in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T11:25:53.538Z - info: Found 35 extension(s)
+2026-04-14T11:25:53.600Z - info: Using extension base@4.1.0
+2026-04-14T11:25:53.605Z - info: Using extension child-templates@4.2.0
+2026-04-14T11:25:53.608Z - info: Using extension cli@4.2.0
+2026-04-14T11:25:53.610Z - info: Using extension components@4.1.0
+2026-04-14T11:25:53.611Z - info: Using extension data@4.2.0
+2026-04-14T11:25:53.612Z - info: Using extension freeze@4.1.0
+2026-04-14T11:25:53.613Z - info: Using extension fs-store@4.2.0
+2026-04-14T11:25:53.723Z - info: Using extension handlebars@4.1.0
+2026-04-14T11:25:53.725Z - info: Using extension import-export@4.1.0
+2026-04-14T11:25:53.854Z - info: Using extension jsrender@4.1.0
+2026-04-14T11:25:53.854Z - info: Using extension licensing@4.1.0
+2026-04-14T11:25:53.856Z - info: Using extension localization@4.1.0
+2026-04-14T11:25:53.857Z - info: Using extension npm@4.1.0
+2026-04-14T11:25:53.859Z - info: Using extension pdf-utils@4.5.3
+2026-04-14T11:25:53.863Z - info: Using extension reports@4.3.0
+2026-04-14T11:25:53.867Z - info: Using extension tags@4.1.0
+2026-04-14T11:25:53.870Z - info: Using extension text@4.1.0
+2026-04-14T11:25:53.871Z - info: Using extension version-control@4.2.1
+2026-04-14T11:25:53.883Z - info: Using extension assets@4.3.0
+2026-04-14T11:25:53.891Z - info: Using extension authorization@4.2.0
+2026-04-14T11:25:53.894Z - info: Using extension browser-client@4.2.0
+2026-04-14T11:25:53.896Z - info: Using extension chrome-pdf@4.4.0
+2026-04-14T11:25:53.898Z - info: Using extension docx@4.10.1
+2026-04-14T11:25:53.900Z - info: Using extension html-to-xlsx@4.4.0
+2026-04-14T11:25:54.049Z - info: html-to-xlsx detected chrome as available html engine
+2026-04-14T11:25:54.049Z - info: Using extension pptx@4.5.0
+2026-04-14T11:25:54.050Z - info: Using extension scheduling@4.2.0
+2026-04-14T11:25:54.070Z - info: Using extension scripts@4.3.0
+2026-04-14T11:25:54.070Z - info: Using extension static-pdf@4.2.0
+2026-04-14T11:25:54.071Z - info: Using extension studio@4.4.1
+2026-04-14T11:25:54.147Z - info: Using extension xlsx@4.6.1
+2026-04-14T11:25:54.148Z - info: Using extension public-templates@4.1.0
+2026-04-14T11:25:54.149Z - info: Using extension sample-template@4.1.0
+2026-04-14T11:25:54.150Z - info: Using extension studio-theme-dark@4.1.0
+2026-04-14T11:25:54.151Z - info: Using general timeout for rendering (reportTimeout: 60000)
+2026-04-14T11:25:54.151Z - info: Using fs provider for template store.
+2026-04-14T11:25:54.153Z - info: fs store is persisting using fs for /Users/apple/internship_project/Technical report /jsreportapp/data
+2026-04-14T11:25:54.156Z - info: fs store is loading data
+2026-04-14T11:25:54.169Z - info: fs store is initialized successfully
+2026-04-14T11:25:54.176Z - info: Verifying license key free
+2026-04-14T11:25:55.257Z - info: Using enterprise trial license
+2026-04-14T11:25:55.260Z - info: Initializing worker threads
+2026-04-14T11:25:55.909Z - info: 2 worker threads initialized in 649ms
+2026-04-14T11:25:55.910Z - info: Starting temp files cleanup with 180000ms threshold
+2026-04-14T11:25:55.911Z - info: reporter initialized
+2026-04-14T11:25:55.945Z - info: Render request 1 queued for execution and waiting for available worker rootId=zndxzcnypnuyrm7, id=zndxzcnypnuyrm7
+2026-04-14T11:25:55.981Z - info: Starting rendering request 1 rootId=zndxzcnypnuyrm7, id=zndxzcnypnuyrm7
+2026-04-14T11:25:55.982Z - info: Rendering template { name: technical-report, recipe: chrome-pdf, engine: handlebars, preview: false } rootId=zndxzcnypnuyrm7, id=zndxzcnypnuyrm7
+2026-04-14T11:25:57.522Z - info: Starting rendering (child) request rootId=zndxzcnypnuyrm7, id=12r7nxeor3o6xup
+2026-04-14T11:25:57.522Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=zndxzcnypnuyrm7, id=12r7nxeor3o6xup
+2026-04-14T11:25:57.534Z - info: Rendering (child) request finished in 1604 ms rootId=zndxzcnypnuyrm7, id=12r7nxeor3o6xup
+2026-04-14T11:25:57.535Z - info: Starting rendering (child) request rootId=zndxzcnypnuyrm7, id=5vbn38usz8cubyh
+2026-04-14T11:25:57.535Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=zndxzcnypnuyrm7, id=5vbn38usz8cubyh
+2026-04-14T11:25:57.539Z - info: Rendering (child) request finished in 1609 ms rootId=zndxzcnypnuyrm7, id=5vbn38usz8cubyh
+2026-04-14T11:26:18.698Z - info: Rendering request 1 finished in 22768 ms rootId=zndxzcnypnuyrm7, id=zndxzcnypnuyrm7
+2026-04-14T11:27:58.449Z - info: Initializing jsreport (version: 4.12.0, configuration file: jsreport.config.json, nodejs: 24.8.0)
+2026-04-14T11:27:58.511Z - info: Searching for available extensions in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T11:27:58.536Z - info: Extensions location cache contains up to date information, skipping crawling in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T11:27:58.614Z - info: Found 35 extension(s)
+2026-04-14T11:27:59.970Z - info: Using extension base@4.1.0
+2026-04-14T11:28:00.511Z - info: Using extension child-templates@4.2.0
+2026-04-14T11:28:00.706Z - info: Using extension cli@4.2.0
+2026-04-14T11:28:00.732Z - info: Using extension components@4.1.0
+2026-04-14T11:28:00.744Z - info: Using extension data@4.2.0
+2026-04-14T11:28:00.752Z - info: Using extension freeze@4.1.0
+2026-04-14T11:28:00.762Z - info: Using extension fs-store@4.2.0
+2026-04-14T11:28:02.888Z - info: Using extension handlebars@4.1.0
+2026-04-14T11:28:02.901Z - info: Using extension import-export@4.1.0
+2026-04-14T11:28:04.320Z - info: Using extension jsrender@4.1.0
+2026-04-14T11:28:04.323Z - info: Using extension licensing@4.1.0
+2026-04-14T11:28:04.343Z - info: Using extension localization@4.1.0
+2026-04-14T11:28:04.347Z - info: Using extension npm@4.1.0
+2026-04-14T11:28:04.535Z - info: Using extension pdf-utils@4.5.3
+2026-04-14T11:28:04.584Z - info: Using extension reports@4.3.0
+2026-04-14T11:28:04.639Z - info: Using extension tags@4.1.0
+2026-04-14T11:28:04.654Z - info: Using extension text@4.1.0
+2026-04-14T11:28:04.667Z - info: Using extension version-control@4.2.1
+2026-04-14T11:28:04.779Z - info: Using extension assets@4.3.0
+2026-04-14T11:28:04.845Z - info: Using extension authorization@4.2.0
+2026-04-14T11:28:04.865Z - info: Using extension browser-client@4.2.0
+2026-04-14T11:28:04.873Z - info: Using extension chrome-pdf@4.4.0
+2026-04-14T11:28:04.889Z - info: Using extension docx@4.10.1
+2026-04-14T11:28:04.901Z - info: Using extension html-to-xlsx@4.4.0
+2026-04-14T11:28:06.831Z - info: html-to-xlsx detected chrome as available html engine
+2026-04-14T11:28:06.835Z - info: Using extension pptx@4.5.0
+2026-04-14T11:28:06.847Z - info: Using extension scheduling@4.2.0
+2026-04-14T11:28:07.130Z - info: Using extension scripts@4.3.0
+2026-04-14T11:28:07.136Z - info: Using extension static-pdf@4.2.0
+2026-04-14T11:28:07.140Z - info: Using extension studio@4.4.1
+2026-04-14T11:28:07.997Z - info: Using extension xlsx@4.6.1
+2026-04-14T11:28:08.019Z - info: Using extension public-templates@4.1.0
+2026-04-14T11:28:08.028Z - info: Using extension sample-template@4.1.0
+2026-04-14T11:28:08.034Z - info: Using extension studio-theme-dark@4.1.0
+2026-04-14T11:28:08.043Z - info: Using general timeout for rendering (reportTimeout: 60000)
+2026-04-14T11:28:08.044Z - info: Using fs provider for template store.
+2026-04-14T11:28:08.064Z - info: fs store is persisting using fs for /Users/apple/internship_project/Technical report /jsreportapp/data
+2026-04-14T11:28:08.079Z - info: fs store is loading data
+2026-04-14T11:28:08.130Z - info: fs store is initialized successfully
+2026-04-14T11:28:08.168Z - info: Verifying license key free
+2026-04-14T11:28:10.960Z - info: Using enterprise trial license
+2026-04-14T11:28:10.981Z - info: Initializing worker threads
+2026-04-14T11:28:17.181Z - info: 2 worker threads initialized in 6199ms
+2026-04-14T11:28:17.194Z - info: Starting temp files cleanup with 180000ms threshold
+2026-04-14T11:28:17.217Z - info: reporter initialized
+2026-04-14T11:28:53.805Z - info: Render request 1 queued for execution and waiting for available worker rootId=lncoubxoui3ps6p, id=lncoubxoui3ps6p
+2026-04-14T11:28:56.078Z - info: Initializing jsreport (version: 4.12.0, configuration file: jsreport.config.json, nodejs: 24.8.0)
+2026-04-14T11:28:56.107Z - info: Searching for available extensions in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T11:28:56.119Z - info: Extensions location cache contains up to date information, skipping crawling in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T11:28:56.160Z - info: Found 35 extension(s)
+2026-04-14T11:28:56.344Z - info: Using extension base@4.1.0
+2026-04-14T11:28:56.305Z - info: Starting rendering request 1 rootId=lncoubxoui3ps6p, id=lncoubxoui3ps6p
+2026-04-14T11:28:56.338Z - info: Rendering template { name: technical-report, recipe: chrome-pdf, engine: handlebars, preview: false } rootId=lncoubxoui3ps6p, id=lncoubxoui3ps6p
+2026-04-14T11:28:56.357Z - info: Using extension child-templates@4.2.0
+2026-04-14T11:28:56.370Z - info: Using extension cli@4.2.0
+2026-04-14T11:28:56.374Z - info: Using extension components@4.1.0
+2026-04-14T11:28:56.378Z - info: Using extension data@4.2.0
+2026-04-14T11:28:56.384Z - info: Using extension freeze@4.1.0
+2026-04-14T11:28:56.390Z - info: Using extension fs-store@4.2.0
+2026-04-14T11:28:57.462Z - info: Using extension handlebars@4.1.0
+2026-04-14T11:28:57.466Z - info: Using extension import-export@4.1.0
+2026-04-14T11:28:58.867Z - info: Using extension jsrender@4.1.0
+2026-04-14T11:28:58.879Z - info: Using extension licensing@4.1.0
+2026-04-14T11:28:58.890Z - info: Using extension localization@4.1.0
+2026-04-14T11:28:58.894Z - info: Using extension npm@4.1.0
+2026-04-14T11:29:00.241Z - info: Starting rendering (child) request rootId=lncoubxoui3ps6p, id=v5byi9qlo1dhxq0
+2026-04-14T11:29:00.241Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=lncoubxoui3ps6p, id=v5byi9qlo1dhxq0
+2026-04-14T11:29:00.401Z - info: Rendering (child) request finished in 7326 ms rootId=lncoubxoui3ps6p, id=v5byi9qlo1dhxq0
+2026-04-14T11:29:00.402Z - info: Starting rendering (child) request rootId=lncoubxoui3ps6p, id=gz410n8jorehgcr
+2026-04-14T11:29:00.402Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=lncoubxoui3ps6p, id=gz410n8jorehgcr
+2026-04-14T11:29:00.473Z - info: Rendering (child) request finished in 7398 ms rootId=lncoubxoui3ps6p, id=gz410n8jorehgcr
+2026-04-14T11:28:58.980Z - info: Using extension pdf-utils@4.5.3
+2026-04-14T11:28:58.993Z - info: Using extension reports@4.3.0
+2026-04-14T11:28:58.998Z - info: Using extension tags@4.1.0
+2026-04-14T11:28:59.006Z - info: Using extension text@4.1.0
+2026-04-14T11:28:59.010Z - info: Using extension version-control@4.2.1
+2026-04-14T11:28:59.045Z - info: Using extension assets@4.3.0
+2026-04-14T11:28:59.143Z - info: Using extension authorization@4.2.0
+2026-04-14T11:28:59.169Z - info: Using extension browser-client@4.2.0
+2026-04-14T11:28:59.186Z - info: Using extension chrome-pdf@4.4.0
+2026-04-14T11:28:59.198Z - info: Using extension docx@4.10.1
+2026-04-14T11:28:59.207Z - info: Using extension html-to-xlsx@4.4.0
+2026-04-14T11:29:00.663Z - info: html-to-xlsx detected chrome as available html engine
+2026-04-14T11:29:00.665Z - info: Using extension pptx@4.5.0
+2026-04-14T11:29:00.674Z - info: Using extension scheduling@4.2.0
+2026-04-14T11:29:00.799Z - info: Using extension scripts@4.3.0
+2026-04-14T11:29:00.801Z - info: Using extension static-pdf@4.2.0
+2026-04-14T11:29:00.804Z - info: Using extension studio@4.4.1
+2026-04-14T11:29:01.270Z - info: Using extension xlsx@4.6.1
+2026-04-14T11:29:01.274Z - info: Using extension public-templates@4.1.0
+2026-04-14T11:29:01.281Z - info: Using extension sample-template@4.1.0
+2026-04-14T11:29:01.288Z - info: Using extension studio-theme-dark@4.1.0
+2026-04-14T11:29:01.294Z - info: Using general timeout for rendering (reportTimeout: 60000)
+2026-04-14T11:29:01.295Z - info: Using fs provider for template store.
+2026-04-14T11:29:01.314Z - info: fs store is persisting using fs for /Users/apple/internship_project/Technical report /jsreportapp/data
+2026-04-14T11:29:01.335Z - info: fs store is loading data
+2026-04-14T11:29:01.435Z - info: fs store is initialized successfully
+2026-04-14T11:29:01.512Z - info: Verifying license key free
+2026-04-14T11:29:02.757Z - info: Using enterprise trial license
+2026-04-14T11:29:02.788Z - info: Initializing worker threads
+2026-04-14T11:29:07.034Z - info: 2 worker threads initialized in 4234ms
+2026-04-14T11:29:07.081Z - info: Starting temp files cleanup with 180000ms threshold
+2026-04-14T11:29:07.106Z - info: reporter initialized
+2026-04-14T11:29:07.444Z - info: Render request 1 queued for execution and waiting for available worker rootId=h7moj3eml8dxqrw, id=h7moj3eml8dxqrw
+2026-04-14T11:29:07.722Z - info: Starting rendering request 1 rootId=h7moj3eml8dxqrw, id=h7moj3eml8dxqrw
+2026-04-14T11:29:07.723Z - info: Rendering template { name: technical-report, recipe: chrome-pdf, engine: handlebars, preview: false } rootId=h7moj3eml8dxqrw, id=h7moj3eml8dxqrw
+2026-04-14T11:29:12.026Z - info: Starting rendering (child) request rootId=h7moj3eml8dxqrw, id=7hr0l64dd5jh0ja
+2026-04-14T11:29:12.026Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=h7moj3eml8dxqrw, id=7hr0l64dd5jh0ja
+2026-04-14T11:29:12.084Z - info: Rendering (child) request finished in 4732 ms rootId=h7moj3eml8dxqrw, id=7hr0l64dd5jh0ja
+2026-04-14T11:29:12.084Z - info: Starting rendering (child) request rootId=h7moj3eml8dxqrw, id=jpsypbw3ydenbev
+2026-04-14T11:29:12.084Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=h7moj3eml8dxqrw, id=jpsypbw3ydenbev
+2026-04-14T11:29:12.123Z - info: Rendering (child) request finished in 4771 ms rootId=h7moj3eml8dxqrw, id=jpsypbw3ydenbev
+2026-04-14T11:30:02.723Z - warn: Report render failed
+(because) report timeout. Last profiler operation: (render) undefined
+Error: Report timeout. Last profiler operation: (render) undefined
+    at Timeout.<anonymous> (/Users/apple/internship_project/Technical report /jsreportapp/node_modules/@jsreport/advanced-workers/lib/threadWorker.js:43:23)
+    at listOnTimeout (node:internal/timers:608:17)
+    at process.processTimers (node:internal/timers:543:7) rootId=lncoubxoui3ps6p, id=lncoubxoui3ps6p
+2026-04-14T11:30:09.796Z - warn: Report render failed
+(because) report timeout. Last profiler operation: (render) undefined
+Error: Report timeout. Last profiler operation: (render) undefined
+    at Timeout.<anonymous> (/Users/apple/internship_project/Technical report /jsreportapp/node_modules/@jsreport/advanced-workers/lib/threadWorker.js:43:23)
+    at listOnTimeout (node:internal/timers:608:17)
+    at process.processTimers (node:internal/timers:543:7) rootId=h7moj3eml8dxqrw, id=h7moj3eml8dxqrw
+2026-04-14T12:10:20.099Z - info: Initializing jsreport (version: 4.12.0, configuration file: jsreport.config.json, nodejs: 24.8.0)
+2026-04-14T12:10:20.106Z - info: Searching for available extensions in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T12:10:20.109Z - info: Extensions location cache contains up to date information, skipping crawling in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T12:10:20.118Z - info: Found 35 extension(s)
+2026-04-14T12:10:20.175Z - info: Using extension base@4.1.0
+2026-04-14T12:10:20.179Z - info: Using extension child-templates@4.2.0
+2026-04-14T12:10:20.183Z - info: Using extension cli@4.2.0
+2026-04-14T12:10:20.184Z - info: Using extension components@4.1.0
+2026-04-14T12:10:20.185Z - info: Using extension data@4.2.0
+2026-04-14T12:10:20.186Z - info: Using extension freeze@4.1.0
+2026-04-14T12:10:20.187Z - info: Using extension fs-store@4.2.0
+2026-04-14T12:10:20.318Z - info: Using extension handlebars@4.1.0
+2026-04-14T12:10:20.319Z - info: Using extension import-export@4.1.0
+2026-04-14T12:10:20.543Z - info: Using extension jsrender@4.1.0
+2026-04-14T12:10:20.544Z - info: Using extension licensing@4.1.0
+2026-04-14T12:10:20.547Z - info: Using extension localization@4.1.0
+2026-04-14T12:10:20.549Z - info: Using extension npm@4.1.0
+2026-04-14T12:10:20.557Z - info: Using extension pdf-utils@4.5.3
+2026-04-14T12:10:20.561Z - info: Using extension reports@4.3.0
+2026-04-14T12:10:20.566Z - info: Using extension tags@4.1.0
+2026-04-14T12:10:20.568Z - info: Using extension text@4.1.0
+2026-04-14T12:10:20.569Z - info: Using extension version-control@4.2.1
+2026-04-14T12:10:20.580Z - info: Using extension assets@4.3.0
+2026-04-14T12:10:20.594Z - info: Using extension authorization@4.2.0
+2026-04-14T12:10:20.602Z - info: Using extension browser-client@4.2.0
+2026-04-14T12:10:20.604Z - info: Using extension chrome-pdf@4.4.0
+2026-04-14T12:10:20.615Z - info: Using extension docx@4.10.1
+2026-04-14T12:10:20.618Z - info: Using extension html-to-xlsx@4.4.0
+2026-04-14T12:10:20.805Z - info: html-to-xlsx detected chrome as available html engine
+2026-04-14T12:10:20.805Z - info: Using extension pptx@4.5.0
+2026-04-14T12:10:20.807Z - info: Using extension scheduling@4.2.0
+2026-04-14T12:10:20.830Z - info: Using extension scripts@4.3.0
+2026-04-14T12:10:20.835Z - info: Using extension static-pdf@4.2.0
+2026-04-14T12:10:20.837Z - info: Using extension studio@4.4.1
+2026-04-14T12:10:20.993Z - info: Using extension xlsx@4.6.1
+2026-04-14T12:10:20.994Z - info: Using extension public-templates@4.1.0
+2026-04-14T12:10:20.995Z - info: Using extension sample-template@4.1.0
+2026-04-14T12:10:20.997Z - info: Using extension studio-theme-dark@4.1.0
+2026-04-14T12:10:20.998Z - info: Using general timeout for rendering (reportTimeout: 60000)
+2026-04-14T12:10:20.998Z - info: Using fs provider for template store.
+2026-04-14T12:10:21.002Z - info: fs store is persisting using fs for /Users/apple/internship_project/Technical report /jsreportapp/data
+2026-04-14T12:10:21.006Z - info: fs store is loading data
+2026-04-14T12:10:21.023Z - info: fs store is initialized successfully
+2026-04-14T12:10:21.038Z - info: Verifying license key free
+2026-04-14T12:10:22.183Z - info: Using enterprise trial license
+2026-04-14T12:10:22.186Z - info: Initializing worker threads
+2026-04-14T12:10:22.666Z - info: 2 worker threads initialized in 480ms
+2026-04-14T12:10:22.668Z - info: Starting temp files cleanup with 180000ms threshold
+2026-04-14T12:10:22.670Z - info: reporter initialized
+2026-04-14T12:10:23.325Z - info: Render request 1 queued for execution and waiting for available worker rootId=e3jg1ps6bmeecb7, id=e3jg1ps6bmeecb7
+2026-04-14T12:10:23.352Z - info: Starting rendering request 1 rootId=e3jg1ps6bmeecb7, id=e3jg1ps6bmeecb7
+2026-04-14T12:10:23.353Z - info: Rendering template { name: technical-report, recipe: chrome-pdf, engine: handlebars, preview: false } rootId=e3jg1ps6bmeecb7, id=e3jg1ps6bmeecb7
+2026-04-14T12:10:23.904Z - info: Starting rendering (child) request rootId=e3jg1ps6bmeecb7, id=208c8kbxh5ev25d
+2026-04-14T12:10:23.904Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=e3jg1ps6bmeecb7, id=208c8kbxh5ev25d
+2026-04-14T12:10:23.921Z - info: Rendering (child) request finished in 604 ms rootId=e3jg1ps6bmeecb7, id=208c8kbxh5ev25d
+2026-04-14T12:10:23.922Z - info: Starting rendering (child) request rootId=e3jg1ps6bmeecb7, id=lkuhopy148uhpir
+2026-04-14T12:10:23.922Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=e3jg1ps6bmeecb7, id=lkuhopy148uhpir
+2026-04-14T12:10:23.928Z - info: Rendering (child) request finished in 611 ms rootId=e3jg1ps6bmeecb7, id=lkuhopy148uhpir
+2026-04-14T12:10:29.939Z - info: Rendering request 1 finished in 6622 ms rootId=e3jg1ps6bmeecb7, id=e3jg1ps6bmeecb7
+2026-04-14T12:10:51.072Z - info: Initializing jsreport (version: 4.12.0, configuration file: jsreport.config.json, nodejs: 24.8.0)
+2026-04-14T12:10:51.080Z - info: Searching for available extensions in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T12:10:51.083Z - info: Extensions location cache contains up to date information, skipping crawling in /Users/apple/internship_project/Technical report /jsreportapp/
+2026-04-14T12:10:51.093Z - info: Found 35 extension(s)
+2026-04-14T12:10:51.149Z - info: Using extension base@4.1.0
+2026-04-14T12:10:51.153Z - info: Using extension child-templates@4.2.0
+2026-04-14T12:10:51.157Z - info: Using extension cli@4.2.0
+2026-04-14T12:10:51.158Z - info: Using extension components@4.1.0
+2026-04-14T12:10:51.158Z - info: Using extension data@4.2.0
+2026-04-14T12:10:51.159Z - info: Using extension freeze@4.1.0
+2026-04-14T12:10:51.160Z - info: Using extension fs-store@4.2.0
+2026-04-14T12:10:51.270Z - info: Using extension handlebars@4.1.0
+2026-04-14T12:10:51.271Z - info: Using extension import-export@4.1.0
+2026-04-14T12:10:51.383Z - info: Using extension jsrender@4.1.0
+2026-04-14T12:10:51.383Z - info: Using extension licensing@4.1.0
+2026-04-14T12:10:51.385Z - info: Using extension localization@4.1.0
+2026-04-14T12:10:51.385Z - info: Using extension npm@4.1.0
+2026-04-14T12:10:51.388Z - info: Using extension pdf-utils@4.5.3
+2026-04-14T12:10:51.390Z - info: Using extension reports@4.3.0
+2026-04-14T12:10:51.392Z - info: Using extension tags@4.1.0
+2026-04-14T12:10:51.393Z - info: Using extension text@4.1.0
+2026-04-14T12:10:51.393Z - info: Using extension version-control@4.2.1
+2026-04-14T12:10:51.401Z - info: Using extension assets@4.3.0
+2026-04-14T12:10:51.411Z - info: Using extension authorization@4.2.0
+2026-04-14T12:10:51.414Z - info: Using extension browser-client@4.2.0
+2026-04-14T12:10:51.415Z - info: Using extension chrome-pdf@4.4.0
+2026-04-14T12:10:51.418Z - info: Using extension docx@4.10.1
+2026-04-14T12:10:51.419Z - info: Using extension html-to-xlsx@4.4.0
+2026-04-14T12:10:51.547Z - info: html-to-xlsx detected chrome as available html engine
+2026-04-14T12:10:51.547Z - info: Using extension pptx@4.5.0
+2026-04-14T12:10:51.548Z - info: Using extension scheduling@4.2.0
+2026-04-14T12:10:51.568Z - info: Using extension scripts@4.3.0
+2026-04-14T12:10:51.569Z - info: Using extension static-pdf@4.2.0
+2026-04-14T12:10:51.569Z - info: Using extension studio@4.4.1
+2026-04-14T12:10:51.640Z - info: Using extension xlsx@4.6.1
+2026-04-14T12:10:51.642Z - info: Using extension public-templates@4.1.0
+2026-04-14T12:10:51.642Z - info: Using extension sample-template@4.1.0
+2026-04-14T12:10:51.643Z - info: Using extension studio-theme-dark@4.1.0
+2026-04-14T12:10:51.644Z - info: Using general timeout for rendering (reportTimeout: 60000)
+2026-04-14T12:10:51.644Z - info: Using fs provider for template store.
+2026-04-14T12:10:51.647Z - info: fs store is persisting using fs for /Users/apple/internship_project/Technical report /jsreportapp/data
+2026-04-14T12:10:51.650Z - info: fs store is loading data
+2026-04-14T12:10:51.664Z - info: fs store is initialized successfully
+2026-04-14T12:10:51.672Z - info: Verifying license key free
+2026-04-14T12:10:52.882Z - info: Using enterprise trial license
+2026-04-14T12:10:52.888Z - info: Initializing worker threads
+2026-04-14T12:10:53.219Z - info: 2 worker threads initialized in 331ms
+2026-04-14T12:10:53.219Z - info: Starting temp files cleanup with 180000ms threshold
+2026-04-14T12:10:53.220Z - info: reporter initialized
+2026-04-14T12:10:53.482Z - info: Render request 1 queued for execution and waiting for available worker rootId=eisefeay052pjx2, id=eisefeay052pjx2
+2026-04-14T12:10:53.501Z - info: Starting rendering request 1 rootId=eisefeay052pjx2, id=eisefeay052pjx2
+2026-04-14T12:10:53.502Z - info: Rendering template { name: technical-report, recipe: chrome-pdf, engine: handlebars, preview: false } rootId=eisefeay052pjx2, id=eisefeay052pjx2
+2026-04-14T12:10:53.998Z - info: Starting rendering (child) request rootId=eisefeay052pjx2, id=nfjzr6abdl7cutc
+2026-04-14T12:10:53.998Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=eisefeay052pjx2, id=nfjzr6abdl7cutc
+2026-04-14T12:10:54.007Z - info: Rendering (child) request finished in 527 ms rootId=eisefeay052pjx2, id=nfjzr6abdl7cutc
+2026-04-14T12:10:54.008Z - info: Starting rendering (child) request rootId=eisefeay052pjx2, id=6ukjpigjqei7cg0
+2026-04-14T12:10:54.008Z - info: Rendering anonymous template { recipe: html, engine: handlebars } rootId=eisefeay052pjx2, id=6ukjpigjqei7cg0
+2026-04-14T12:10:54.013Z - info: Rendering (child) request finished in 533 ms rootId=eisefeay052pjx2, id=6ukjpigjqei7cg0
+2026-04-14T12:10:58.061Z - info: Rendering request 1 finished in 4581 ms rootId=eisefeay052pjx2, id=eisefeay052pjx2
