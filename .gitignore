@@ -1,0 +1,7 @@
+node_modules/
+logs/
+*.pdf
+*.html
+!templates/**/*.html
+.DS_Store
+package-lock.json

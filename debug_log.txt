@@ -1,6 +1,0 @@
-(node:5787) [DEP0187] DeprecationWarning: Passing invalid argument types to fs.existsSync is deprecated
-(Use `node --trace-deprecation ...` to show where the warning was created)
-An error ocurred while trying to execute "render" command (2)
-(because) render command error:
-Missing required argument: out
-type jsreport render -h to get help about usage and available options (1)
