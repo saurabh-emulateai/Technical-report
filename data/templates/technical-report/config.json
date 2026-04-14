@@ -1,0 +1,1 @@
+{"name": "technical-report", "recipe": "chrome-pdf", "engine": "handlebars", "$entitySet": "templates", "data": {"name": "report-data"}, "creationDate": {"$$date": 1776146389287}, "_id": "t1", "shortid": "t1"}

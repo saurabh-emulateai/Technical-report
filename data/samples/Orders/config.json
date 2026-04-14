@@ -1,0 +1,14 @@
+{
+    "shortid": "erkLzi",
+    "name": "Orders",
+    "inheritedReadPermissions": [],
+    "inheritedEditPermissions": [],
+    "creationDate": {
+        "$$date": 1776146389271
+    },
+    "modificationDate": {
+        "$$date": 1776146389271
+    },
+    "_id": "pWYUvqyJ0Rp9s45M",
+    "$entitySet": "folders"
+}

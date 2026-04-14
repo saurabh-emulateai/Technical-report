@@ -1,0 +1,1208 @@
+{
+    "meta": {
+        "reportId": "EA-2026-0403-PF1",
+        "classification": "CONFIDENTIAL",
+        "engineVersion": "v4.2.0 Stable",
+        "generatedBy": "Aegis Intelligence Engine",
+        "reportDate": "April 03, 2026",
+        "documentVersion": "2026.V1.2.S.",
+        "author": "EmulateAI, Inc."
+    },
+    "branding": {
+        "vendorName": "EmulateAI",
+        "vendorLogo": "shield-icon",
+        "vendorWebsite": "www.emulateai.com",
+        "clientName": "FinCorp XYZ",
+        "reportTitle": "Penetration Testing Analysis",
+        "reportSubtitle": "Security Assessment Report",
+        "footerLeft": "CONFIDENTIAL — For authorized recipients only",
+        "footerCenter": "EmulateAI · April 2026"
+    },
+    "coverPage": {
+        "targetApplication": "fincorpxyz.fincorpxyz.com",
+        "reportDate": "April 03, 2026",
+        "confidentialityNotice": "This report contains sensitive information regarding the security posture of the target application. Unauthorized distribution is strictly prohibited."
+    },
+    "tableOfContents": [
+        {
+            "title": "Trust & Disclosure Protocol",
+            "page": 3
+        },
+        {
+            "title": "Executive Summary",
+            "page": 4
+        },
+        {
+            "title": "Scope & Assessment Methodology",
+            "page": 5
+        },
+        {
+            "title": "Execution Lifecycle & Risk Scoring",
+            "page": 6
+        },
+        {
+            "title": "Vulnerability Summary",
+            "page": 7
+        },
+        {
+            "title": "Vulnerability Details — High Severity",
+            "page": 8
+        },
+        {
+            "title": "S3 Buckets — Evidence & Remediation",
+            "page": 9
+        },
+        {
+            "title": "SQL Injection / Privilege Escalation",
+            "page": 10
+        },
+        {
+            "title": "Vulnerability Details — Medium Severity",
+            "page": 11
+        },
+        {
+            "title": "Remaining Findings Overview",
+            "page": 13
+        },
+        {
+            "title": "Regulatory Readiness — NIST, CSF, CIS",
+            "page": 14
+        },
+        {
+            "title": "Regulatory Readiness — OWASP, API Security, ISO",
+            "page": 15
+        },
+        {
+            "title": "Discovered Services & Endpoints",
+            "page": 16
+        },
+        {
+            "title": "About EmulateAI",
+            "page": 17
+        }
+    ],
+    "trustDisclosure": {
+        "sections": [
+            {
+                "title": "PROPRIETARY & CONFIDENTIAL",
+                "body": "This document contains the sensitive results of a cybersecurity assessment conducted by the EmulateAI autonomous platform. The findings herein are strictly confidential and intended solely for the authorized recipient. Unauthorized reproduction, distribution, or disclosure of this report—in whole or in part—is prohibited, as it may inadvertently expose the target organization to increased risk. If you received this document in error, please notify FinCorp XYZ immediately and securely destroy all copies."
+            },
+            {
+                "title": "ASSESSMENT SCOPE & LIMITATIONS",
+                "body": "This report provides a \"point-in-time\" validation (testing window) of the target security posture. Because cybersecurity is a dynamic field, this assessment reflects the state of the environment only at the time of execution. While EmulateAI utilizes autonomous intelligence with human-in-the-loop oversight to maximize coverage, this report does not guarantee that the environment is \"unhackable\" or free of vulnerabilities not discovered during the testing window. Changes to infrastructure, codebase, or the emergence of \"zero-day\" exploits following this assessment may render these findings obsolete."
+            },
+            {
+                "title": "LIMITATION OF LIABILITY",
+                "body": "EmulateAI provides this data \"as-is\" for the purpose of security remediation. EmulateAI shall not be liable for any indirect, special, or consequential damages (including data loss or service interruptions) resulting from the use of or reliance upon this information. Access to and usage of this report is governed by EmulateAI Terms of Services Agreement and Acceptable Use Policy available on EmulateAI website."
+            }
+        ]
+    },
+    "executiveSummary": {
+        "engagement": {
+            "targetApplication": "fincorpxyz.fincorpxyz.com",
+            "applicationDescription": "AI-Powered Skills Management Platform",
+            "assessmentDuration": "Apr 01 – Apr 03, 2026 (3 Days)",
+            "assessmentType": "Grey Box (Authenticated)"
+        },
+        "riskPosture": {
+            "score": 44,
+            "maxScore": 100,
+            "label": "Moderate Risk",
+            "gaugeColor": "#F59E0B"
+        },
+        "severityBreakdown": [
+            {
+                "severity": "Critical",
+                "color": "#EF4444",
+                "total": 5,
+                "open": 4,
+                "closed": 1
+            },
+            {
+                "severity": "High",
+                "color": "#F97316",
+                "total": 12,
+                "open": 6,
+                "closed": 6
+            },
+            {
+                "severity": "Medium",
+                "color": "#F59E0B",
+                "total": 18,
+                "open": 8,
+                "closed": 10
+            },
+            {
+                "severity": "Low",
+                "color": "#3B82F6",
+                "total": 24,
+                "open": 8,
+                "closed": 16
+            },
+            {
+                "severity": "Total",
+                "color": null,
+                "total": 59,
+                "open": 26,
+                "closed": 33
+            }
+        ],
+        "remediationStatus": {
+            "totalFindings": 59,
+            "remediated": 33,
+            "remediationRate": "56%",
+            "closed": 33,
+            "open": 26
+        }
+    },
+    "scope": {
+        "inScope": {
+            "targetApplication": "fincorpxyz.fincorpxyz.com",
+            "testCredentials": [
+                {
+                    "email": "divyam@pfintegration.in",
+                    "role": "Manager"
+                },
+                {
+                    "email": "Sarthaks@pfintegration.in",
+                    "role": "Manager"
+                },
+                {
+                    "email": "anjup@pfintegration.in",
+                    "role": "Employee"
+                },
+                {
+                    "email": "shadadk@pfintegration.in",
+                    "role": "Employee"
+                }
+            ]
+        },
+        "outOfScope": [
+            {
+                "col1": "Authentication",
+                "col2": "Forgot/Reset Password"
+            },
+            {
+                "col1": "Change Password",
+                "col2": "Password Complexity"
+            },
+            {
+                "col1": "AI Companion/Chatbot",
+                "col2": "Denial of Service (DoS)"
+            },
+            {
+                "col1": "Social Engineering",
+                "col2": "Physical security testing"
+            },
+            {
+                "col1": "Third-party integrations",
+                "col2": "Internal network infrastructure"
+            }
+        ]
+    },
+    "executionLifecycle": {
+        "phases": [
+            {
+                "id": 1,
+                "label": "Analyse The Target",
+                "items": [
+                    "Asset Discovery (Domains, APIs, Subdomains)",
+                    "Tech Fingerprinting (Frameworks, CMS, OS)",
+                    "Endpoint Mapping (Hidden Paths, Parameters)"
+                ]
+            },
+            {
+                "id": 2,
+                "label": "Identify Vulnerabilities",
+                "items": [
+                    "Injection Detection (SQLi, NoSQL, CMD)",
+                    "Scripting Flaws (XSS, CSRF, Open Redirects)",
+                    "Auth & Session Logic (JWT, IDOR, MFA Bypass)"
+                ]
+            },
+            {
+                "id": 3,
+                "label": "Execute Exploitation",
+                "items": [
+                    "Payload Crafting (Context-Aware)",
+                    "HITL Logic Testing (Human-Guided Bypass)",
+                    "WAF Evasion (Obfuscation, Tunneling)"
+                ]
+            },
+            {
+                "id": 4,
+                "label": "Verify & Report",
+                "items": [
+                    "Impact Assessment (Data Leak Risk, PII)",
+                    "HITL Validation (Zero False Positives)",
+                    "Risk Scoring (CVSS 4.0, Business Impact)"
+                ]
+            }
+        ],
+        "riskScoringMethodology": {
+            "intro": "Each vulnerability is scored using CVSS-BTE (Base, Threat, Environmental) nomenclature — weighted against real-world exploitability and environment-specific controls.",
+            "levels": [
+                {
+                    "label": "Critical",
+                    "range": "CVSS 9.0 – 10.0",
+                    "description": "Immediate exploitation risk with severe business impact",
+                    "color": "#EF4444",
+                    "borderColor": "#EF4444"
+                },
+                {
+                    "label": "High",
+                    "range": "CVSS 7.0 – 8.9",
+                    "description": "Significant risk requiring prompt remediation",
+                    "color": "#F97316",
+                    "borderColor": "#F97316"
+                },
+                {
+                    "label": "Medium",
+                    "range": "CVSS 4.0 – 6.9",
+                    "description": "Moderate risk, should be addressed in next release",
+                    "color": "#F59E0B",
+                    "borderColor": "#F59E0B"
+                },
+                {
+                    "label": "Low",
+                    "range": "CVSS 0.1 – 3.9",
+                    "description": "Minor risk, remediate during regular maintenance",
+                    "color": "#3B82F6",
+                    "borderColor": "#3B82F6"
+                }
+            ]
+        }
+    },
+    "vulnerabilitySummary": {
+        "bySeverity": [
+            {
+                "label": "High",
+                "count": 3,
+                "color": "#F97316"
+            },
+            {
+                "label": "Medium",
+                "count": 9,
+                "color": "#F59E0B"
+            },
+            {
+                "label": "Low",
+                "count": 2,
+                "color": "#3B82F6"
+            }
+        ],
+        "byStatus": {
+            "open": 12,
+            "closed": 2
+        },
+        "findings": [
+            {
+                "title": "Unauthenticated Read Access to S3 Buckets",
+                "instances": 3,
+                "cvss": 7.5,
+                "severity": "HIGH",
+                "status": "Closed"
+            },
+            {
+                "title": "SQL Injection in Search API Endpoint",
+                "instances": 2,
+                "cvss": 8.1,
+                "severity": "HIGH",
+                "status": "Open"
+            },
+            {
+                "title": "Privilege Escalation via Role Parameter Tampering",
+                "instances": 1,
+                "cvss": 7.8,
+                "severity": "HIGH",
+                "status": "Open"
+            },
+            {
+                "title": "Unmasked PII Data in Login Response",
+                "instances": 1,
+                "cvss": 6.5,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "IDOR on User Profile Update",
+                "instances": 1,
+                "cvss": 6.5,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "Session Token Does Not Expire After Logout",
+                "instances": 1,
+                "cvss": 5.9,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "Authentication Token Accepted via URL Parameter",
+                "instances": 1,
+                "cvss": 5.9,
+                "severity": "MEDIUM",
+                "status": "Closed"
+            },
+            {
+                "title": "Internal Architecture Exposed in JavaScript Bundle",
+                "instances": 1,
+                "cvss": 5.3,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "Unrestricted File Upload",
+                "instances": 1,
+                "cvss": 4.6,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "Back Button Browsing After Logout",
+                "instances": 1,
+                "cvss": 4.6,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "Insecure Cache Storage of Sensitive Data",
+                "instances": 7,
+                "cvss": 4.6,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "Authorisation Token Stored in localStorage",
+                "instances": 1,
+                "cvss": 4.2,
+                "severity": "MEDIUM",
+                "status": "Open"
+            },
+            {
+                "title": "Insecure Content-Security-Policy Header",
+                "instances": 3,
+                "cvss": 3.7,
+                "severity": "LOW",
+                "status": "Open"
+            },
+            {
+                "title": "Missing X-Content-Type-Options Header",
+                "instances": 1,
+                "cvss": 3.1,
+                "severity": "LOW",
+                "status": "Open"
+            }
+        ]
+    },
+    "vulnerabilityDetails": {
+        "high": [
+            {
+                "id": "PF-001",
+                "title": "Unauthenticated Read Access to S3 Buckets",
+                "severity": "HIGH",
+                "cvssScore": 7.5,
+                "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                "cweId": "CWE-284",
+                "cweName": "Improper Access Control",
+                "status": "Closed",
+                "affectedEndpoints": [
+                    "GET app.fincorpxyz.com/s3/{clientId}/{filename}",
+                    "https://app.fincorpxyz.com/s3/215eb.../shadabkpune_31Mar2026...docx",
+                    "https://app.fincorpxyz.com/s3/215eb.../divya_m_resume_31Mar2026...pdf",
+                    "https://app.fincorpxyz.com/s3/215eb.../anjumpune_31Mar2026...docx"
+                ],
+                "description": "Amazon S3 is used to store user-generated content such as resumes and profile photos. The fincorpxyz platform serves these via a proxy endpoint. The critical design flaw is that these objects carry no access control: any HTTP GET request returns the file with HTTP 200 regardless of authentication status. This class of misconfiguration is one of the leading causes of data breaches in cloud-hosted applications.",
+                "impact": "Unauthorized disclosure of sensitive PII: home addresses, mobile numbers, email addresses, national ID numbers, educational and employment history. Enables spear-phishing, social engineering, credential stuffing, and organizational reconnaissance.",
+                "stepsToReproduce": [
+                    "Configure your browser to use Burp Suite as proxy.",
+                    "Use valid credentials to login to the application.",
+                    "Navigate to https://fincorpxyz.fincorpxyz.com",
+                    "In Burp Suite proxy history, locate the POST /fincorpapi/login request and inspect the JSON response body.",
+                    "Identify S3 object URLs embedded in the response.",
+                    "Copy one of the identified S3 URLs.",
+                    "Open a new incognito browser window (no session cookies).",
+                    "Paste the S3 URL and press Enter. Document downloads successfully with HTTP 200 — no authentication required."
+                ],
+                "evidence": [
+                    {
+                        "figId": "Fig 1.1",
+                        "caption": "HTTP GET request to /fincorpapi/login returned HTTP 200 with full file content and S3 URLs."
+                    },
+                    {
+                        "figId": "Fig 1.2",
+                        "caption": "Resume downloaded from a separate browser with no prior interaction with the application."
+                    }
+                ],
+                "complianceFrameworks": [
+                    "OWASP Top 10: A01:2021 – Broken Access Control",
+                    "NIST SP 800-53: AC-3, AC-6",
+                    "NIST CSF 2.0: PR.AA-05",
+                    "CIS Controls v8.1: 6.1, 6.8",
+                    "OWASP ASVS: V4, V13, V14, V15",
+                    "NIST SP 800-228: API inventory; Auth, token validation"
+                ],
+                "remediation": [
+                    "Set S3 bucket access policy to private. Remove any public-read ACL or wildcard principal.",
+                    "Replace direct S3 URLs with short-lived pre-signed URLs (max 15-min TTL).",
+                    "Never expose raw S3 object URLs in API responses. Use application-layer resource identifiers.",
+                    "Configure IAM policies to grant s3:GetObject only to the application service account.",
+                    "Enable AWS S3 Block Public Access at the account level.",
+                    "Enable CloudTrail and S3 server access logging. Configure GuardDuty alerts.",
+                    "Audit all files in the bucket and assess breach notification requirements."
+                ]
+            },
+            {
+                "id": "PF-013",
+                "title": "SQL Injection in Search API Endpoint",
+                "severity": "HIGH",
+                "cvssScore": 8.1,
+                "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+                "cweId": "CWE-89",
+                "cweName": "SQL Injection",
+                "status": "Open",
+                "affectedEndpoints": [
+                    "GET /fincorpapi/search?q={user_input}",
+                    "https://app.fincorpxyz.com/fincorpapi/search?q=%27%20OR%201%3D1--",
+                    "https://app.fincorpxyz.com/fincorpapi/search?q=%27%20UNION%20SELECT%20null--"
+                ],
+                "description": "The search API endpoint directly interpolates user-supplied query parameters into a backend SQL query without parameterization or input sanitization. By injecting crafted SQL fragments (e.g., ' OR 1=1 -- ), an attacker can bypass intended query logic, extract arbitrary database records, enumerate table schemas, and potentially escalate to full database compromise via stacked queries or UNION-based extraction.",
+                "impact": "Full read access to backend database including user credentials, PII records, internal configuration, and potentially write/delete access depending on database permissions. Enables mass data exfiltration and regulatory breach (GDPR, CCPA).",
+                "stepsToReproduce": [],
+                "evidence": [],
+                "complianceFrameworks": [],
+                "remediation": [
+                    "Use parameterized queries / prepared statements for all database interactions.",
+                    "Implement strict input validation with allowlists for search parameters.",
+                    "Deploy a WAF rule to detect and block common SQL injection patterns.",
+                    "Conduct a full code audit of all database query construction paths."
+                ]
+            },
+            {
+                "id": "PF-014",
+                "title": "Privilege Escalation via Role Parameter Tampering",
+                "severity": "HIGH",
+                "cvssScore": 7.8,
+                "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+                "cweId": "CWE-269",
+                "cweName": "Improper Privilege Management",
+                "status": "Open",
+                "affectedEndpoints": [
+                    "PUT /fincorpapi/user/profile"
+                ],
+                "description": "The user profile update endpoint accepts a role parameter in the request body. By modifying this parameter from \"Employee\" to \"Manager\" or \"Admin\", a low-privileged user can escalate their role within the application. The server performs no server-side role validation, trusting the client-supplied value.",
+                "impact": "Any authenticated user can gain administrative privileges, access other users' data, modify organizational settings, and perform actions reserved for management roles. Complete compromise of authorization model.",
+                "stepsToReproduce": [],
+                "evidence": [],
+                "complianceFrameworks": [],
+                "remediation": []
+            }
+        ],
+        "medium": [
+            {
+                "id": "PF-002",
+                "title": "Unmasked PII Data in Login Response",
+                "severity": "MEDIUM",
+                "cvssScore": 6.5,
+                "cvssVector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+                "cweIds": [
+                    {
+                        "id": "CWE-213",
+                        "name": "Exposure of Sensitive Info Due to Incompatible Policies"
+                    },
+                    {
+                        "id": "CWE-200",
+                        "name": "Exposure of Sensitive Info to Unauthorized Actor"
+                    }
+                ],
+                "status": "Open",
+                "affectedEndpoints": [
+                    "POST /fincorpapi/login",
+                    "POST /fincorpapi/autoLogin"
+                ],
+                "description": "The principle of data minimisation—codified in GDPR Article 5(1)(c), ISO 27001, and OWASP API Security Top 10 (API3:2023)—requires that systems expose only the minimum data necessary. The login response should contain only: session token, display name, and role/permissions. Instead, PII fields including fullName, email, employeeId, designation, clientId, resumeUrl, and profileImageUrl are returned in cleartext without masking or tokenization.",
+                "impact": "In shared or network-monitored environments, login responses may be logged or intercepted. Each captured login contains a complete PII record. An attacker with passive access could build a comprehensive employee database over time.",
+                "stepsToReproduce": [
+                    "Configure your browser to proxy traffic through Burp Suite.",
+                    "Navigate to the fincorpxyz login page and submit valid user credentials.",
+                    "In Burp Suite proxy history, locate the POST /fincorpapi/login response.",
+                    "Inspect the JSON response body in the \"Response\" tab.",
+                    "Observe that fields including fullName, email, employeeId, designation, and S3 URLs are returned in plaintext with no masking."
+                ],
+                "evidence": [
+                    {
+                        "figId": "Fig 2",
+                        "caption": "POST /fincorpapi/login JSON response contained unmasked PII fields: fullName, email, employeeId, designation."
+                    }
+                ],
+                "complianceFrameworks": [
+                    "OWASP Top 10: A01:2021 – Broken Access Control",
+                    "NIST SP 800-53: AC-3, AC-4, SC-4",
+                    "NIST CSF 2.0: PR.AA-05, PR.DS-01",
+                    "CIS Controls v8.1: 3.1, 6.8",
+                    "OWASP ASVS: V4, V13, V14, V15",
+                    "ISO/IEC 27034: App inventory, trust level; Security controls for auth"
+                ],
+                "remediation": [
+                    "Define an explicit response field allowlist for the login endpoint. Include only: session token, display name, role/permissions, and UI flags.",
+                    "Implement server-side response filtering using a DTO pattern or serializer allowlist.",
+                    "Replace S3 object URLs with application-layer resource identifiers resolved to short-lived pre-signed URLs.",
+                    "Apply data masking to any PII fields that must remain in the response.",
+                    "Audit all API endpoints for excessive data exposure, prioritising user-object endpoints."
+                ]
+            }
+        ]
+    },
+    "remainingFindings": {
+        "medium": [
+            {
+                "id": "PF-003",
+                "title": "IDOR on User Profile Update",
+                "cvss": 6.5,
+                "instances": 1,
+                "category": "Broken Access Control",
+                "status": "Open"
+            },
+            {
+                "id": "PF-004",
+                "title": "Session Token Does Not Expire After Logout",
+                "cvss": 5.9,
+                "instances": 1,
+                "category": "Session Mgmt",
+                "status": "Open"
+            },
+            {
+                "id": "PF-005",
+                "title": "Authentication Token Accepted via URL Parameter",
+                "cvss": 5.9,
+                "instances": 1,
+                "category": "Auth Bypass",
+                "status": "Closed"
+            },
+            {
+                "id": "PF-006",
+                "title": "Internal Architecture Exposed in JavaScript Bundle",
+                "cvss": 5.3,
+                "instances": 1,
+                "category": "Info Disclosure",
+                "status": "Open"
+            },
+            {
+                "id": "PF-007",
+                "title": "Unrestricted File Upload",
+                "cvss": 4.6,
+                "instances": 1,
+                "category": "File Upload",
+                "status": "Open"
+            },
+            {
+                "id": "PF-008",
+                "title": "Back Button Browsing After Logout",
+                "cvss": 4.6,
+                "instances": 1,
+                "category": "Session Mgmt",
+                "status": "Open"
+            },
+            {
+                "id": "PF-009",
+                "title": "Insecure Cache Storage of Sensitive Data",
+                "cvss": 4.6,
+                "instances": 7,
+                "category": "Data Protection",
+                "status": "Open"
+            },
+            {
+                "id": "PF-010",
+                "title": "Authorisation Token Stored in localStorage",
+                "cvss": 4.2,
+                "instances": 1,
+                "category": "Session Mgmt",
+                "status": "Open"
+            }
+        ],
+        "low": [
+            {
+                "id": "PF-011",
+                "title": "Insecure Content-Security-Policy Header",
+                "cvss": 3.7,
+                "instances": 3,
+                "category": "Misconfiguration",
+                "status": "Open"
+            },
+            {
+                "id": "PF-012",
+                "title": "Missing X-Content-Type-Options Header",
+                "cvss": 3.1,
+                "instances": 1,
+                "category": "Misconfiguration",
+                "status": "Open"
+            }
+        ]
+    },
+    "regulatoryReadiness": {
+        "nistSP80053": {
+            "title": "NIST SP 800-53 REV 5",
+            "controls": [
+                {
+                    "id": "AC-3",
+                    "name": "Access Enforcement",
+                    "status": "HIGH"
+                },
+                {
+                    "id": "AC-4",
+                    "name": "Information Flow Enforcement",
+                    "status": "HIGH"
+                },
+                {
+                    "id": "AC-6",
+                    "name": "Least Privilege",
+                    "status": "HIGH"
+                },
+                {
+                    "id": "AC-12",
+                    "name": "Session Termination",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "IA-2",
+                    "name": "Identification and Authentication",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "IA-5",
+                    "name": "Authenticator Management",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "SC-4",
+                    "name": "Information in Shared Resources",
+                    "status": "HIGH"
+                },
+                {
+                    "id": "SC-8",
+                    "name": "Transmission Confidentiality",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "SC-23",
+                    "name": "Session Authenticity",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "SC-28",
+                    "name": "Data-at-Rest Protection",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "CM-6",
+                    "name": "Configuration Settings",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "CM-7",
+                    "name": "Least Functionality",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "SI-10",
+                    "name": "Information Input Validation",
+                    "status": "LOW"
+                },
+                {
+                    "id": "SI-11",
+                    "name": "Error Handling",
+                    "status": "LOW"
+                },
+                {
+                    "id": "AU-2",
+                    "name": "Event Logging",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "AU-12",
+                    "name": "Audit Record Generation",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "IR-4",
+                    "name": "Incident Handling",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "SA-22",
+                    "name": "Unsupported System Components",
+                    "status": "PASSED"
+                }
+            ]
+        },
+        "nistCSF20": {
+            "title": "NIST CSF 2.0",
+            "categories": [
+                {
+                    "group": "GV — GOVERN",
+                    "id": "GV.OC",
+                    "name": "Organizational Context",
+                    "status": "MEDIUM"
+                },
+                {
+                    "group": "GV — GOVERN",
+                    "id": "GV.RM",
+                    "name": "Risk Management Strategy",
+                    "status": "MEDIUM"
+                },
+                {
+                    "group": "GV — GOVERN",
+                    "id": "GV.SC",
+                    "name": "Supply Chain Risk",
+                    "status": "PASSED"
+                },
+                {
+                    "group": "ID — IDENTIFY",
+                    "id": "ID.AM",
+                    "name": "Asset Management",
+                    "status": "MEDIUM"
+                },
+                {
+                    "group": "ID — IDENTIFY",
+                    "id": "ID.RA",
+                    "name": "Risk Assessment",
+                    "status": "MEDIUM"
+                },
+                {
+                    "group": "PR — PROTECT",
+                    "id": "PR.AA",
+                    "name": "Identity Management & Auth",
+                    "status": "HIGH"
+                },
+                {
+                    "group": "PR — PROTECT",
+                    "id": "PR.DS",
+                    "name": "Data Security",
+                    "status": "HIGH"
+                },
+                {
+                    "group": "PR — PROTECT",
+                    "id": "PR.PS",
+                    "name": "Platform Security",
+                    "status": "MEDIUM"
+                },
+                {
+                    "group": "PR — PROTECT",
+                    "id": "PR.IR",
+                    "name": "Infrastructure Resilience",
+                    "status": "PASSED"
+                },
+                {
+                    "group": "DE — DETECT",
+                    "id": "DE.CM",
+                    "name": "Continuous Monitoring",
+                    "status": "PASSED"
+                },
+                {
+                    "group": "DE — DETECT",
+                    "id": "DE.AE",
+                    "name": "Adverse Event Analysis",
+                    "status": "PASSED"
+                },
+                {
+                    "group": "RS — RESPOND",
+                    "id": "RS.AN",
+                    "name": "Incident Analysis",
+                    "status": "PASSED"
+                },
+                {
+                    "group": "RS — RESPOND",
+                    "id": "RS.MI",
+                    "name": "Incident Mitigation",
+                    "status": "PASSED"
+                },
+                {
+                    "group": "RC — RECOVER",
+                    "id": "RC.RP",
+                    "name": "Incident Recovery Plan",
+                    "status": "PASSED"
+                }
+            ]
+        },
+        "cisControls": {
+            "title": "CIS CONTROLS V8.1",
+            "controls": [
+                {
+                    "id": "CIS 1",
+                    "name": "Inventory of Enterprise Assets",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "CIS 2",
+                    "name": "Inventory of Software Assets",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "CIS 3",
+                    "name": "Data Protection",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "CIS 4",
+                    "name": "Secure Configuration",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "CIS 5",
+                    "name": "Account Management",
+                    "status": "HIGH"
+                },
+                {
+                    "id": "CIS 8",
+                    "name": "Audit Log Management",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "CIS 12",
+                    "name": "Network Infrastructure Management",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "CIS 13",
+                    "name": "Network Monitoring and Defense",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "CIS 16",
+                    "name": "Application Software Security",
+                    "status": "HIGH"
+                }
+            ]
+        },
+        "owaspAsvs": {
+            "title": "OWASP ASVS",
+            "items": [
+                {
+                    "id": "V1",
+                    "name": "Architecture, Design and Threat Modeling",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "V2",
+                    "name": "Authentication Verification",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "V3",
+                    "name": "Session Management Verification",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "V4",
+                    "name": "Access Control Verification",
+                    "status": "HIGH"
+                },
+                {
+                    "id": "V5",
+                    "name": "Validation, Sanitization and Encoding",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "V6",
+                    "name": "Stored Cryptography Verification",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "V7",
+                    "name": "Error Handling and Logging",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "V8",
+                    "name": "Data Protection Verification",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "V9",
+                    "name": "Communication Verification",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "V10",
+                    "name": "Malicious Code Verification",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "V11",
+                    "name": "Business Logic Verification",
+                    "status": "PASSED"
+                },
+                {
+                    "id": "V12",
+                    "name": "File and Resources Verification",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "V13",
+                    "name": "API and Web Service Verification",
+                    "status": "HIGH"
+                },
+                {
+                    "id": "V14",
+                    "name": "Configuration Verification",
+                    "status": "MEDIUM"
+                },
+                {
+                    "id": "V15",
+                    "name": "OAuth and OIDC Verification",
+                    "status": "PASSED"
+                }
+            ]
+        },
+        "nistSP800228": {
+            "title": "NIST SP 800-228 (API SECURITY)",
+            "domains": [
+                {
+                    "domain": "API Lifecycle Governance",
+                    "items": [
+                        {
+                            "name": "API Inventory and Visibility",
+                            "status": "HIGH"
+                        },
+                        {
+                            "name": "Lifecycle Governance Controls",
+                            "status": "MEDIUM"
+                        },
+                        {
+                            "name": "Design / Build / Test / Runtime",
+                            "status": "PASSED"
+                        }
+                    ]
+                },
+                {
+                    "domain": "Authentication & Authorization",
+                    "items": [
+                        {
+                            "name": "Token Validation & Credential Protection",
+                            "status": "HIGH"
+                        },
+                        {
+                            "name": "Resource-Level Authorization",
+                            "status": "HIGH"
+                        }
+                    ]
+                },
+                {
+                    "domain": "Data Security",
+                    "items": [
+                        {
+                            "name": "Sensitive Data Exposure Limits",
+                            "status": "HIGH"
+                        },
+                        {
+                            "name": "Request / Response Schema Enforcement",
+                            "status": "MEDIUM"
+                        },
+                        {
+                            "name": "Error-Code Design & Response Filtering",
+                            "status": "MEDIUM"
+                        }
+                    ]
+                },
+                {
+                    "domain": "Operational Security",
+                    "items": [
+                        {
+                            "name": "Telemetry: Log Fields & Monitoring",
+                            "status": "PASSED"
+                        },
+                        {
+                            "name": "Build / Test / Runtime Controls",
+                            "status": "PASSED"
+                        },
+                        {
+                            "name": "Governance of External Dependencies",
+                            "status": "PASSED"
+                        }
+                    ]
+                }
+            ]
+        },
+        "iso27034": {
+            "title": "ISO/IEC 27034",
+            "domains": [
+                {
+                    "domain": "Application Security Management",
+                    "items": [
+                        {
+                            "name": "Application Inventory and Stakeholders",
+                            "status": "MEDIUM"
+                        },
+                        {
+                            "name": "Target Level of Trust Definition",
+                            "status": "MEDIUM"
+                        },
+                        {
+                            "name": "Organization Normative Framework",
+                            "status": "MEDIUM"
+                        }
+                    ]
+                },
+                {
+                    "domain": "Security Controls",
+                    "items": [
+                        {
+                            "name": "Controls for Identification / Authentication",
+                            "status": "HIGH"
+                        },
+                        {
+                            "name": "Trust-Level-Based Control Selection",
+                            "status": "HIGH"
+                        },
+                        {
+                            "name": "Data Protection and Acceptance Criteria",
+                            "status": "MEDIUM"
+                        }
+                    ]
+                },
+                {
+                    "domain": "Development Lifecycle",
+                    "items": [
+                        {
+                            "name": "Secure Development & Verification",
+                            "status": "PASSED"
+                        },
+                        {
+                            "name": "App Security Management Process",
+                            "status": "PASSED"
+                        },
+                        {
+                            "name": "Secure Integration Through Lifecycle",
+                            "status": "PASSED"
+                        }
+                    ]
+                },
+                {
+                    "domain": "Assurance & Monitoring",
+                    "items": [
+                        {
+                            "name": "Verification Evidence & Monitoring",
+                            "status": "MEDIUM"
+                        },
+                        {
+                            "name": "Continuous Assurance & Outsourced Guidance",
+                            "status": "PASSED"
+                        },
+                        {
+                            "name": "Risk-Based Control Selection",
+                            "status": "PASSED"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "discoveredServices": {
+        "subdomains": [
+            {
+                "subdomain": "app.example.com",
+                "httpStatus": "200 LIVE",
+                "technology": "Angular 17 + Express.js + nginx 1.25.3",
+                "notes": "Primary user portal — core application"
+            },
+            {
+                "subdomain": "api.example.com",
+                "httpStatus": "200 LIVE",
+                "technology": "Node.js (Express) API",
+                "notes": "REST API — auth and user services"
+            },
+            {
+                "subdomain": "files.example.com",
+                "httpStatus": "200 LIVE",
+                "technology": "Express.js (S3 reverse proxy)",
+                "notes": "File access layer — review ACLs"
+            },
+            {
+                "subdomain": "config.example.com",
+                "httpStatus": "200 LIVE",
+                "technology": "Node.js microservice",
+                "notes": "Config service — CORS broad"
+            },
+            {
+                "subdomain": "staging.example.com",
+                "httpStatus": "200 LIVE",
+                "technology": "Next.js (preview build)",
+                "notes": "Staging env — externally reachable"
+            },
+            {
+                "subdomain": "internal.example.com",
+                "httpStatus": "302 LIVE",
+                "technology": "Next.js (CloudFront CDN)",
+                "notes": "Internal portal — redirects to SSO"
+            },
+            {
+                "subdomain": "ml.example.com",
+                "httpStatus": "524 TIMEOUT",
+                "technology": "Python ML service",
+                "notes": "Unreachable from internet"
+            }
+        ],
+        "apiEndpoints": [
+            {
+                "endpoint": "/api/v1/auth/login",
+                "risk": "HIGH",
+                "notes": "Auth flow injection observed; no brute-force guard"
+            },
+            {
+                "endpoint": "/api/v1/auth/sso",
+                "risk": "MEDIUM",
+                "notes": "Callback lacks strict state validation"
+            },
+            {
+                "endpoint": "/api/v1/users/{id}/profile",
+                "risk": "HIGH",
+                "notes": "IDOR risk — object access not enforced"
+            },
+            {
+                "endpoint": "/api/v1/payments/apply-coupon",
+                "risk": "MEDIUM",
+                "notes": "Rate limiting missing; code brute-force risk"
+            },
+            {
+                "endpoint": "/admin/api/roles",
+                "risk": "MEDIUM",
+                "notes": "RBAC enforced client-side only"
+            },
+            {
+                "endpoint": "/api/v1/feedback",
+                "risk": "LOW",
+                "notes": "Public form endpoint; abuse potential low"
+            }
+        ],
+        "housekeeping": [
+            "Test accounts created: testuser_1, pentest_admin",
+            "All test data has been flagged for removal",
+            "No production data was modified during testing"
+        ]
+    },
+    "aboutEmulateAI": {
+        "headline": "About Emulate AI",
+        "intro": "Emulate AI is a comprehensive security testing platform combining automated scanning with expert manual testing to provide penetration testing, vulnerability assessments, and security audits across web applications, APIs, and cloud infrastructure.",
+        "features": [
+            {
+                "title": "Autonomous Intelligence",
+                "body": "Our AI-powered engine autonomously discovers, identifies, and validates security vulnerabilities with zero false positives through Human-in-the-Loop (HITL) verification."
+            },
+            {
+                "title": "Comprehensive Coverage",
+                "body": "Full-spectrum security testing spanning OWASP Top 10, API security, cloud misconfigurations, authentication bypass, and business logic flaws."
+            },
+            {
+                "title": "Compliance Mapping",
+                "body": "Every finding is mapped to NIST 800-53, CSF 2.0, CIS Controls, OWASP ASVS, ISO 27034, and NIST 800-228 for regulatory readiness."
+            },
+            {
+                "title": "Actionable Remediation",
+                "body": "Detailed remediation guidance with step-by-step instructions, enabling engineering teams to fix vulnerabilities efficiently."
+            }
+        ],
+        "tagline": "Autonomous Security Testing Platform",
+        "website": "www.emulateai.com"
+    }
+}
