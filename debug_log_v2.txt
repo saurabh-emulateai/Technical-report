@@ -1,0 +1,4 @@
+(node:5811) [DEP0187] DeprecationWarning: Passing invalid argument types to fs.existsSync is deprecated
+(Use `node --trace-deprecation ...` to show where the warning was created)
+starting rendering process..
+rendering has finished successfully and saved in: /Users/apple/internship_project/Technical report /jsreportapp/debug.pdf

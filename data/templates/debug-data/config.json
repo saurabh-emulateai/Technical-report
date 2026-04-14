@@ -1,0 +1,5 @@
+{
+    "name": "debug-data",
+    "recipe": "chrome-pdf",
+    "engine": "handlebars"
+}

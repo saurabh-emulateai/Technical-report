@@ -2,6 +2,10 @@ function toLowerCase(str) {
   return str ? str.toLowerCase() : '';
 }
 
+function toUpperCase(str) {
+  return str ? str.toUpperCase() : '';
+}
+
 function slice(arr, start, end) {
   if (!Array.isArray(arr)) return [];
   return arr.slice(start, end);
