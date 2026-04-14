@@ -48,3 +48,34 @@ function calculateY(score) {
   const angle = (180 - (1.8 * parseFloat(score))) * (Math.PI / 180);
   return 105 - (80 * Math.sin(angle));
 }
+function isEven(n) {
+  return n % 2 === 0;
+}
+
+function ne(a, b) {
+  return a !== b;
+}
+
+function math(a, op, b) {
+  a = parseFloat(a);
+  b = parseFloat(b);
+  if (op === '*') return a * b;
+  if (op === '/') return a / b;
+  if (op === '+') return a + b;
+  if (op === '-') return a - b;
+  return 0;
+}
+
+function groupBy(arr, key) {
+  if (!Array.isArray(arr)) return [];
+  const groups = arr.reduce((acc, item) => {
+    const groupVal = item[key];
+    if (!acc[groupVal]) acc[groupVal] = [];
+    acc[groupVal].push(item);
+    return acc;
+  }, {});
+  return Object.keys(groups).map((k) => ({
+    key: k,
+    items: groups[k]
+  }));
+}

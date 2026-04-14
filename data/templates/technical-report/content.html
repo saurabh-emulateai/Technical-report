@@ -11,31 +11,17 @@
    EmulateAI Pentest Report — Design System
    ============================================================ */
 :root {
-    --color-brand-primary: #4A5CFF;
-    --color-brand-dark: #1F2937;
-    --color-brand-blue-bg: #EEF2FF;
+    --color-brand-primary: #4B4DE8;
+    --color-brand-dark: #1A1A2E;
+    --color-brand-blue-light: #EFF6FF;
     
-    --color-critical: #EF4444;
-    --color-critical-bg: #FEF2F2;
-    --color-critical-border: #FECACA;
-    
-    --color-high: #F97316;
-    --color-high-bg: #FFF7ED;
-    --color-high-border: #FED7AA;
-    
-    --color-medium: #EAB308;
-    --color-medium-bg: #FFFBEB;
-    --color-medium-border: #FDE68A;
-    
-    --color-low: #3B82F6;
-    --color-low-bg: #EFF6FF;
-    --color-low-border: #BFDBFE;
-    
-    --color-passed: #22C55E;
-    --color-passed-bg: #F0FDF4;
-    --color-passed-border: #BBF7D0;
+    --color-critical: #E84B4B;
+    --color-high: #F5A623;
+    --color-medium: #F5C842;
+    --color-low: #4B9BE8;
+    --color-passed: #16A34A;
 
-    --color-text-primary: #111827;
+    --color-text-primary: #1A1A2E;
     --color-text-secondary: #374151;
     --color-text-muted: #6B7280;
     --color-text-light: #9CA3AF;
@@ -48,21 +34,17 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font-family: var(--font-sans); color: var(--color-text-primary); background: #f3f4f6; line-height: 1.5; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); background: #fff; line-height: 1.5; width: 100%; }
 
 /* Page Setup */
 .report-page {
-    width: 794px;
-    height: 1123px;
+    width: 100%;
     background: #fff;
-    margin: 20px auto;
     position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    display: block;
     padding: 0;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
     page-break-after: always;
+    break-after: page;
 }
 
 .page-content {
@@ -138,23 +120,29 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
 .conf-body { font-size: 11px; color: var(--color-text-muted); line-height: 1.6; }
 
 /* TOC */
-.toc-row { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-divider); font-size: 13px; }
-.toc-dots { flex: 1; border-bottom: 1px dotted var(--color-border); margin: 0 10px; }
-.toc-page { font-weight: 700; color: var(--color-brand-primary); }
+.toc-row { display: flex; align-items: baseline; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--color-divider); font-size: 13px; }
+.toc-number { width: 30px; font-weight: 800; color: var(--color-brand-primary); text-align: right; margin-right: 12px; }
+.toc-title { flex-grow: 1; color: var(--color-text-primary); }
+.toc-dots { flex: 1; border-bottom: 1px dotted var(--color-border); margin: 0 4px; }
+.toc-page { width: 30px; font-weight: 700; color: var(--color-text-muted); text-align: right; }
+
+/* Badges & Chips */
+.chip { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.chip-id { background: var(--color-divider); font-family: var(--font-mono); color: var(--color-text-secondary); }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.badge-high { background: #FEF3C7; color: #D97706; }
+.badge-medium { background: #FEFCE8; color: #B45309; }
+.badge-low { background: #EFF6FF; color: #4B4DE8; }
+.badge-open { background: #FEF2F2; color: var(--color-critical); }
+.badge-closed { background: #F0FDF4; color: var(--color-passed); }
+.badge-passed { background: #F0FDF4; color: var(--color-passed); }
 
 /* Disclosure */
 .disclosure-section { margin-bottom: 24px; }
 .disclosure-title { font-size: 11px; font-weight: 800; color: var(--color-text-secondary); text-transform: uppercase; margin-bottom: 8px; }
 .disclosure-body { font-size: 13px; color: var(--color-text-muted); line-height: 1.6; }
 
-/* Badges */
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
-.badge-high { background: var(--color-high-bg); color: var(--color-high); border: 1px solid var(--color-high-border); }
-.badge-medium { background: var(--color-medium-bg); color: var(--color-medium); border: 1px solid var(--color-medium-border); }
-.badge-low { background: var(--color-low-bg); color: var(--color-low); border: 1px solid var(--color-low-border); }
-.badge-passed { background: var(--color-passed-bg); color: var(--color-passed); border: 1px solid var(--color-passed-border); }
-.badge-open { color: var(--color-high); border: 1px solid var(--color-high); }
-.badge-closed { color: var(--color-passed); border: 1px solid var(--color-passed); }
 
 /* Vulnerability Detail Components */
 .vuln-card { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
@@ -168,11 +156,39 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
 .evidence-box { background: #F9FAFB; border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .evidence-placeholder { height: 120px; background: #E5E7EB; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--color-text-light); font-weight: 700; font-size: 10px; text-transform: uppercase; }
 
-.compliance-tag { display: inline-block; padding: 2px 8px; background: var(--color-divider); border: 1px solid var(--color-border); border-radius: 4px; font-size: 10px; font-weight: 700; color: var(--color-text-secondary); margin-right: 4px; margin-bottom: 4px; }
+.compliance-tag { display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 10px; color: var(--color-text-secondary); }
+.compliance-bullet { width: 5px; height: 5px; background: #CBD5E1; border-radius: 50%; }
+
+/* Layout Utilities */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; background: white; }
+.left-accent { border-left: 4px solid var(--color-brand-primary); }
+
+.section-label { font-size: 10px; font-weight: 800; color: var(--color-brand-primary); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+.subheading-muted { font-size: 12px; color: var(--color-text-muted); margin-top: -16px; margin-bottom: 24px; font-style: italic; }
+
+.mono { font-family: var(--font-mono); }
+.bold { font-weight: 700; }
+.extra-bold { font-weight: 800; }
+.black { font-weight: 900; }
+
+.text-critical { color: var(--color-critical); }
+.text-high { color: var(--color-high); }
+.text-medium { color: var(--color-medium); }
+.text-low { color: var(--color-low); }
+.text-passed { color: var(--color-passed); }
+.bg-critical-light { background: #FEF2F2; }
+.bg-high-light { background: #FFF7ED; }
+.bg-medium-light { background: #FFFBEB; }
+.bg-low-light { background: #EFF6FF; }
+.bg-passed-light { background: #F0FDF4; }
 
 @media print {
     body { background: #fff; }
-    .report-page { margin: 0; box-shadow: none; border: none; }
+    .report-page { margin: 0; box-shadow: none; border: none; page-break-after: always; break-after: page; }
+    .page-content { width: 100%; }
 }
   </style>
 </head>
@@ -180,100 +196,86 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
 
   <!-- PAGE 1 — COVER PAGE -->
   <div class="report-page cover-page">
-    <header class="page-header">
-      <div class="header-logo">
-        <svg class="logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>{{branding.vendorName}}</span>
-      </div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     
-    <div class="page-content">
-      <div class="cover-card">
-        <span class="cover-badge">{{branding.reportSubtitle}}</span>
-        <h1 class="cover-title">Penetration<br>Testing Analysis</h1>
+    <div class="page-content" style="display: flex; flex-direction: column;">
+      <div class="card cover-card" style="margin-top: 60px; padding: 40px; border: 1px solid #E5E7EB; background: #FAFAFA;">
+        <div style="margin-bottom: 24px;">
+          <span class="badge" style="background: #EFF6FF; color: #4B4DE8; font-weight: 700; letter-spacing: 0.1em;">SECURITY ASSESSMENT REPORT</span>
+        </div>
         
-        <div class="cover-layout">
-          <div class="cover-left">
+        <h1 class="cover-title" style="font-size: 52pt; font-weight: 800; line-height: 1; color: #1A1A2E; margin-bottom: 48px;">
+          Penetration<br>Testing Analysis
+        </h1>
+        
+        <div class="grid-2">
+          <div style="display: flex; flex-direction: column; gap: 32px;">
             <div class="meta-item">
               <div class="meta-label">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 TARGET APPLICATION
               </div>
-              <div class="meta-value">{{coverPage.targetApplication}}</div>
+              <div class="meta-value" style="font-size: 16px;">{{coverPage.targetApplication}}</div>
             </div>
             <div class="meta-item">
               <div class="meta-label">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 REPORT DATE
               </div>
-              <div class="meta-value">{{coverPage.reportDate}}</div>
+              <div class="meta-value" style="font-size: 16px;">{{coverPage.reportDate}}</div>
             </div>
           </div>
-          <div class="cover-right">
-            <div class="confidentiality-box">
-              <div class="conf-title">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                CONFIDENTIALITY NOTICE
-              </div>
-              <p class="conf-body">{{coverPage.confidentialityNotice}}</p>
+          
+          <div class="card" style="background: #FFFFFF; border: 1px solid #E5E7EB;">
+            <div class="meta-label" style="margin-bottom: 12px; color: #374151;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              CONFIDENTIALITY NOTICE
             </div>
+            <p style="font-size: 11px; color: #6B7280; line-height: 1.6;">{{coverPage.confidentialityNotice}}</p>
           </div>
         </div>
       </div>
       
-      <div style="margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 40px; border-top: 1px solid var(--color-border);">
-        <div class="meta-item"><span class="meta-label">REPORT ID</span><span class="meta-value" style="font-size: 13px;">{{meta.reportId}}</span></div>
-        <div class="meta-item"><span class="meta-label">CLASSIFICATION</span><span class="meta-value" style="font-size: 13px; color: var(--color-critical);">{{meta.classification}}</span></div>
-        <div class="meta-item"><span class="meta-label">ENGINE VERSION</span><span class="meta-value" style="font-size: 13px;">{{meta.engineVersion}}</span></div>
-        <div class="meta-item"><span class="meta-label">GENERATED BY</span><span class="meta-value" style="font-size: 13px;">{{meta.generatedBy}}</span></div>
+      <div style="margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid #E5E7EB;">
+        <div class="meta-item">
+          <span class="meta-label">REPORT ID</span>
+          <span class="meta-value" style="font-size: 12px;">{{meta.reportId}}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">CLASSIFICATION</span>
+          <span class="meta-value" style="font-size: 12px; color: #E84B4B; font-weight: 800;">{{meta.classification}}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">ENGINE VERSION</span>
+          <span class="meta-value" style="font-size: 12px;">{{meta.engineVersion}}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">GENERATED BY</span>
+          <span class="meta-value" style="font-size: 12px;">{{meta.generatedBy}}</span>
+        </div>
       </div>
     </div>
 
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        {{branding.footerCenter}}
-      </div>
-      <span>Page 1 of 17</span>
-    </footer>
   </div>
 
   <!-- PAGE 2 — TABLE OF CONTENTS -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     <div class="page-content">
       <h2 class="section-heading">Table of Contents</h2>
       <div style="margin-top: 32px;">
         {{#each tableOfContents}}
         <div class="toc-row">
-          <span>{{add @index 1}} {{title}}</span>
+          <div class="toc-number">{{#if number}}{{number}}{{/if}}</div>
+          <div class="toc-title">{{title}}</div>
           <div class="toc-dots"></div>
-          <span class="toc-page">{{page}}</span>
+          <div class="toc-page">{{page}}</div>
         </div>
         {{/each}}
       </div>
     </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        {{branding.footerCenter}}
-      </div>
-      <span>Page 2 of 17</span>
-    </footer>
   </div>
 
   <!-- PAGE 3 — TRUST & DISCLOSURE PROTOCOL -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     <div class="page-content">
       <h2 class="section-heading">Trust & Disclosure Protocol</h2>
       {{#each trustDisclosure.sections}}
@@ -290,671 +292,717 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
         <div>Authored by: {{meta.author}}</div>
       </div>
     </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        {{branding.footerCenter}}
-      </div>
-      <span>Page 3 of 17</span>
-    </footer>
   </div>
 
   <!-- PAGE 4 — EXECUTIVE SUMMARY -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     <div class="page-content">
       <h2 class="section-heading">Executive Summary</h2>
-      <p style="font-size: 13px; color: var(--color-text-muted); margin-top: -16px; margin-bottom: 24px;">Penetration Testing Report · Prepared for {{branding.clientName}} Leadership</p>
+      <p class="subheading-muted">Penetration Testing Report · Prepared for {{branding.clientName}} Leadership</p>
 
-      <div class="subsection-heading">ENGAGEMENT OVERVIEW</div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; margin-bottom: 32px;">
-        <div style="border-right: 1px solid var(--color-border); padding: 16px; display: flex; flex-direction: column; gap: 16px;">
-          <div class="meta-item"><span class="meta-label">TARGET APPLICATION</span><span class="meta-value">{{executiveSummary.engagement.targetApplication}}</span></div>
-          <div class="meta-item"><span class="meta-label">APPLICATION DESCRIPTION</span><span class="meta-value" style="font-size: 13px; font-weight: 500;">{{executiveSummary.engagement.applicationDescription}}</span></div>
-        </div>
-        <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px;">
-          <div class="meta-item"><span class="meta-label">ASSESSMENT DURATION</span><span class="meta-value" style="font-size: 13px;">{{executiveSummary.engagement.assessmentDuration}}</span></div>
-          <div class="meta-item"><span class="meta-label">ASSESSMENT TYPE</span><span class="meta-value" style="font-size: 13px;">{{executiveSummary.engagement.assessmentType}}</span></div>
-        </div>
-      </div>
-
-      <div class="subsection-heading">RISK POSTURE & SEVERITY BREAKDOWN</div>
-      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; margin-bottom: 40px;">
-        <div style="text-align: center;">
-          <svg width="180" height="120" viewBox="0 0 200 120">
-            <!-- Background Track -->
-            <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#E5E7EB" stroke-width="18" stroke-linecap="round"/>
-            
-            <!-- Three colored segments -->
-            <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#22C55E" stroke-width="18" stroke-dasharray="83.7 251.3" stroke-dashoffset="0"/>
-            <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#EAB308" stroke-width="18" stroke-dasharray="83.7 251.3" stroke-dashoffset="-83.7"/>
-            <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#EF4444" stroke-width="18" stroke-dasharray="83.7 251.3" stroke-dashoffset="-167.4"/>
-
-            <!-- Needle -->
-            <line x1="100" y1="105" x2="{{calculateX executiveSummary.riskPosture.score}}" y2="{{calculateY executiveSummary.riskPosture.score}}" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="100" cy="105" r="4" fill="#374151"/>
-          </svg>
-          <div style="margin-top: -10px;">
-            <div style="font-size: 28px; font-weight: 900;">{{executiveSummary.riskPosture.score}}</div>
-            <div style="font-size: 11px; color: var(--color-text-light);">out of <span style="font-size: 13px;">100</span></div>
-            <div style="font-size: 15px; font-weight: 700; color: #EAB308; margin-top: 4px;">{{executiveSummary.riskPosture.label}}</div>
+      <div class="section-label">ENGAGEMENT OVERVIEW</div>
+      <div class="grid-2" style="margin-bottom: 24px; gap: 24px;">
+        <div class="card" style="padding: 16px 20px;">
+          <div style="margin-bottom: 12px;">
+            <div class="meta-label">TARGET APPLICATION</div>
+            <div class="bold" style="font-size: 13px; color: #1A1A2E;">fincorpxyz.fincorpxyz.com</div>
+          </div>
+          <div>
+            <div class="meta-label">APPLICATION DESCRIPTION</div>
+            <div class="bold" style="font-size: 13px; color: #1A1A2E;">AI-Powered Skills Management Platform</div>
           </div>
         </div>
-
-        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-          <thead>
-            <tr style="border-bottom: 2px solid var(--color-border); text-align: left;">
-              <th style="padding: 8px 0;">Severity</th>
-              <th style="padding: 8px 0; text-align: center;">Total</th>
-              <th style="padding: 8px 0; text-align: center;">Open</th>
-              <th style="padding: 8px 0; text-align: center;">Closed</th>
-            </tr>
-          </thead>
-          <tbody>
-            {{#each executiveSummary.severityBreakdown}}
-            {{#if (eq severity "Total")}}
-            <tr style="border-top: 2px solid var(--color-border); font-weight: 700;">
-              <td style="padding: 10px 0;">Total</td>
-              <td style="padding: 10px 0; text-align: center;">{{total}}</td>
-              <td style="padding: 10px 0; text-align: center;">{{open}}</td>
-              <td style="padding: 10px 0; text-align: center;">{{closed}}</td>
-            </tr>
-            {{else}}
-            <tr style="border-bottom: 1px solid var(--color-divider);">
-              <td style="padding: 10px 0; display: flex; align-items: center; gap: 8px;">
-                <div style="width: 8px; height: 8px; border-radius: 50%; background: {{color}};"></div>
-                {{severity}}
-              </td>
-              <td style="padding: 10px 0; text-align: center; font-weight: 700;">{{total}}</td>
-              <td style="padding: 10px 0; text-align: center; color: #F97316; font-weight: 700;">{{open}}</td>
-              <td style="padding: 10px 0; text-align: center; color: #22C55E; font-weight: 700;">{{closed}}</td>
-            </tr>
-            {{/if}}
-            {{/each}}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="subsection-heading">REMEDIATION STATUS</div>
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; margin-bottom: 16px;">
-        <div style="background: white; padding: 20px; text-align: center;">
-          <div style="color: #F59E0B; margin-bottom: 8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-          <div style="font-size: 36px; font-weight: 900;">{{executiveSummary.remediationStatus.totalFindings}}</div>
-          <div style="font-size: 12px; color: var(--color-text-muted);">Total Findings</div>
-        </div>
-        <div style="background: white; padding: 20px; text-align: center;">
-          <div style="color: #22C55E; margin-bottom: 8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div style="font-size: 36px; font-weight: 900;">{{executiveSummary.remediationStatus.remediated}}</div>
-          <div style="font-size: 12px; color: var(--color-text-muted);">Remediated</div>
-        </div>
-        <div style="background: white; padding: 20px; text-align: center;">
-          <div style="color: var(--color-brand-primary); margin-bottom: 8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <div style="font-size: 36px; font-weight: 900;">{{executiveSummary.remediationStatus.remediationRate}}</div>
-          <div style="font-size: 12px; color: var(--color-text-muted);">Remediation Rate</div>
+        <div class="card" style="padding: 16px 20px;">
+          <div style="margin-bottom: 12px;">
+            <div class="meta-label">ASSESSMENT DURATION</div>
+            <div class="bold" style="font-size: 13px; color: #1A1A2E;">{{executiveSummary.engagement.timeline}}</div>
+          </div>
+          <div>
+            <div class="meta-label">ASSESSMENT TYPE</div>
+            <div class="bold" style="font-size: 13px; color: #1A1A2E;">Grey Box (Authenticated)</div>
+          </div>
         </div>
       </div>
 
-      <div style="width: 100%; height: 8px; background: var(--color-divider); border-radius: 4px; overflow: hidden; display: flex; margin-bottom: 8px;">
-        <div style="width: {{executiveSummary.remediationStatus.remediationRate}}; background: var(--color-brand-primary);"></div>
+      <div class="section-label">RISK POSTURE & SEVERITY BREAKDOWN</div>
+      <div class="card" style="margin-bottom: 24px; padding: 24px 32px;">
+        <div class="grid-2" style="gap: 48px; align-items: center;">
+          <div style="text-align: center;">
+            <svg width="180" height="110" viewBox="0 0 200 120">
+              <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#F3F4F6" stroke-width="14" stroke-linecap="round"/>
+              <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="url(#vibrant-gradient)" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{math executiveSummary.riskPosture.score '*' 2.51}} 251" />
+              <defs>
+                <linearGradient id="vibrant-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#22C55E" />
+                  <stop offset="25%" stop-color="#84CC16" />
+                  <stop offset="50%" stop-color="#F59E0B" />
+                  <stop offset="75%" stop-color="#F97316" />
+                  <stop offset="100%" stop-color="#EF4444" />
+                </linearGradient>
+              </defs>
+              <line x1="100" y1="105" x2="{{calculateX executiveSummary.riskPosture.score}}" y2="{{calculateY executiveSummary.riskPosture.score}}" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="100" cy="105" r="4" fill="#1A1A2E"/>
+            </svg>
+            <div style="margin-top: -5px;">
+              <div class="black" style="font-size: 32px; line-height: 1;">{{executiveSummary.riskPosture.score}}</div>
+              <div style="font-size: 9px; color: #6B7280; font-weight: 700; margin-bottom: 4px;">out of 100</div>
+              <div class="bold" style="font-size: 13px; color: #F5A623; text-transform: uppercase;">Moderate Risk</div>
+            </div>
+          </div>
+
+          <div>
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="border-bottom: 2px solid #F3F4F6; font-size: 9px; color: #9CA3AF; text-transform: uppercase;">
+                  <th style="padding: 8px 0; text-align: left;">Severity</th>
+                  <th style="padding: 8px 0; text-align: center;">Total</th>
+                  <th style="padding: 8px 0; text-align: center;">Open</th>
+                  <th style="padding: 8px 0; text-align: center;">Closed</th>
+                </tr>
+              </thead>
+              <tbody style="font-size: 12px;">
+                {{#each executiveSummary.severityBreakdown}}
+                {{#if (ne severity "Total")}}
+                <tr style="border-bottom: 1px solid #F9FAFB;">
+                  <td style="padding: 8px 0; display: flex; align-items: center; gap: 8px; font-weight: 700; color: #374151;">
+                    <div style="width: 8px; height: 8px; border-radius: 50%; background: {{#if (eq severity 'CRITICAL')}}#EF4444{{else if (eq severity 'HIGH')}}#F97316{{else if (eq severity 'MEDIUM')}}#F59E0B{{else}}#3B82F6{{/if}};"></div>
+                    {{severity}}
+                  </td>
+                  <td style="padding: 8px 0; text-align: center; font-weight: 800;">{{total}}</td>
+                  <td style="padding: 8px 0; text-align: center; font-weight: 700; color: #EF4444;">{{open}}</td>
+                  <td style="padding: 8px 0; text-align: center; font-weight: 700; color: #10B981;">{{closed}}</td>
+                </tr>
+                {{/if}}
+                {{/each}}
+                <tr style="border-top: 1px solid #E5E7EB; font-weight: 900;">
+                  <td style="padding: 8px 0;">Total</td>
+                  <td style="padding: 8px 0; text-align: center;">59</td>
+                  <td style="padding: 8px 0; text-align: center; color: #EF4444;">26</td>
+                  <td style="padding: 8px 0; text-align: center; color: #10B981;">33</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
-      <div style="display: flex; justify-content: center; gap: 24px; font-size: 10px; color: var(--color-text-muted);">
-        <div style="display: flex; align-items: center; gap: 4px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-brand-primary);"></div> Closed ({{executiveSummary.remediationStatus.closed}})</div>
-        <div style="display: flex; align-items: center; gap: 4px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-light);"></div> Open ({{executiveSummary.remediationStatus.open}})</div>
+
+      <div class="section-label">REMEDIATION STATUS</div>
+      <div class="grid-3" style="gap: 16px; margin-bottom: 20px;">
+        <div class="card" style="text-align: center; padding: 12px;">
+          <div style="font-size: 18px; color: #F5A623; margin-bottom: 4px;">⚠</div>
+          <div class="black" style="font-size: 22px; line-height: 1;">59</div>
+          <div style="font-size: 9px; color: #9CA3AF; font-weight: 700; text-transform: uppercase;">Total Findings</div>
+        </div>
+        <div class="card" style="text-align: center; padding: 12px;">
+          <div style="font-size: 18px; color: #22C55E; margin-bottom: 4px;">✔</div>
+          <div class="black" style="font-size: 22px; line-height: 1;">33</div>
+          <div style="font-size: 9px; color: #9CA3AF; font-weight: 700; text-transform: uppercase;">Remediated</div>
+        </div>
+        <div class="card" style="text-align: center; padding: 12px;">
+          <div style="font-size: 18px; color: #4B4DE8; margin-bottom: 4px;">◎</div>
+          <div class="black" style="font-size: 22px; line-height: 1;">56%</div>
+          <div style="font-size: 9px; color: #9CA3AF; font-weight: 700; text-transform: uppercase;">Remediation Rate</div>
+        </div>
+      </div>
+      
+      <div style="height: 10px; background: #F3F4F6; border-radius: 5px; overflow: hidden; display: flex;">
+        <div style="width: {{divide executiveSummary.remediationStatus.open executiveSummary.remediationStatus.totalFindings}}%; background: #EF4444; opacity: 0.6;"></div>
+        <div style="width: {{divide executiveSummary.remediationStatus.fixed executiveSummary.remediationStatus.totalFindings}}%; background: #4B4DE8;"></div>
+        <div style="width: {{math 100 '-' (math (divide executiveSummary.remediationStatus.fixed executiveSummary.remediationStatus.totalFindings) '+' (divide executiveSummary.remediationStatus.open executiveSummary.remediationStatus.totalFindings))}}%; background: #E5E7EB;"></div>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 24px; margin-top: 10px; font-size: 10px; font-weight: 700; color: #6B7280;">
+        <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: #4B4DE8;"></div> Closed (33)</div>
+        <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1;"></div> Open (26)</div>
       </div>
     </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        {{branding.footerCenter}}
-      </div>
-      <span>Page 4 of 17</span>
-    </footer>
   </div>
+
 
   <!-- PAGE 5 — SCOPE & METHODOLOGY -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{@root.branding.vendorName}}</span></div>
-      <div class="header-client">{{@root.branding.clientName}}</div>
-    </header>
     <div class="page-content">
-      <h2 class="section-heading">2. Scope & Methodology</h2>
-      <p style="font-size: 13px; color: var(--color-text-muted); margin-top: -16px; margin-bottom: 32px;">Definition of testing boundaries and procedural protocol</p>
+      <h2 class="section-heading">2. Scope & Assessment Methodology</h2>
+      <p class="subheading-muted">Definition of testing boundaries and procedural protocol</p>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-        <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 24px;">
-          <div style="font-size: 10px; font-weight: 800; color: var(--color-brand-primary); letter-spacing: 0.1em; margin-bottom: 12px; text-transform: uppercase;">IN SCOPE</div>
-          <div style="font-size: 18px; font-weight: 900; color: var(--color-text-primary); margin-bottom: 16px;">{{scope.inScope.targetApplication}}</div>
-          <div style="font-size: 11px; font-weight: 800; color: var(--color-text-light); margin-bottom: 8px; text-transform: uppercase;">TEST CREDENTIALS</div>
-          <ul style="list-style: none;">
-            {{#each scope.inScope.testCredentials}}
-            <li style="font-size: 13px; margin-bottom: 6px; display: flex; align-items: baseline; gap: 6px;">
-              <span style="font-family: var(--font-mono); font-weight: 700;">{{email}}</span>
-              <span style="color: var(--color-text-muted); font-size: 12px;">({{role}})</span>
-            </li>
-            {{/each}}
-          </ul>
+      <div class="section-label">IN-SCOPE</div>
+      <div class="grid-2" style="gap: 24px; margin-bottom: 40px;">
+        <div class="card" style="padding: 24px;">
+          <div class="section-label" style="font-size: 9px;">TARGET APPLICATION</div>
+          <div class="bold" style="font-size: 14px; color: #1A1A2E;">fincorpxyz.fincorpxyz.com</div>
         </div>
-        <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 24px;">
-          <div style="font-size: 10px; font-weight: 800; color: var(--color-brand-primary); letter-spacing: 0.1em; margin-bottom: 12px; text-transform: uppercase;">OUT OF SCOPE</div>
-          <p style="font-size: 12px; color: var(--color-text-muted); margin-bottom: 16px;">The following activities and assets were explicitly excluded from this assessment:</p>
-          <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
-            {{#each scope.outOfScope}}
-            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-divider); padding-bottom: 4px; font-size: 12px;">
-              <span style="font-weight: 700; color: var(--color-text-secondary);">{{col1}}</span>
-              <span style="color: var(--color-text-muted);">{{col2}}</span>
+        
+        <div class="card" style="padding: 24px;">
+          <div class="section-label" style="font-size: 9px;">TEST CREDENTIALS</div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            {{#each scope.inScope.testCredentials}}
+            <div style="font-size: 11px; color: #374151;">
+              <span class="bold">{{email}}</span> ({{role}})
             </div>
             {{/each}}
           </div>
         </div>
       </div>
+
+      <div class="section-label">OUT OF SCOPE</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; padding-left: 8px;">
+        {{#each scope.outOfScope}}
+        <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #4B5563;">
+          <div style="width: 5px; height: 5px; background: #CBD5E1; border-radius: 50%;"></div>
+          {{col1}}
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #4B5563;">
+          <div style="width: 5px; height: 5px; background: #CBD5E1; border-radius: 50%;"></div>
+          {{col2}}
+        </div>
+        {{/each}}
+      </div>
     </div>
-    <footer class="page-footer">
-      <span>{{@root.branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{@root.branding.footerCenter}}</div>
-      <span>Page 5 of 17</span>
-    </footer>
   </div>
 
-  <!-- PAGE 6 — EXECUTION LIFECYCLE -->
+  <!-- PAGE 6 — EXECUTION LIFECYCLE & RISK SCORING -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     <div class="page-content">
-      <h2 class="section-heading">3. Execution Lifecycle</h2>
-      <p style="font-size: 13px; color: var(--color-text-muted); margin-top: -16px; margin-bottom: 32px;">Sequential stages of the autonomous penetration testing process</p>
-
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 48px;">
+      <div class="section-label" style="margin-bottom: 24px;">THE EXECUTION LIFECYCLE</div>
+      <div style="display: flex; align-items: stretch; gap: 0; margin-bottom: 60px;">
         {{#each executionLifecycle.phases}}
-        <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; position: relative;">
-          <div style="color: var(--color-brand-primary); font-size: 10px; font-weight: 900; margin-bottom: 4px;">0{{id}}</div>
-          <div style="font-size: 13px; font-weight: 800; color: var(--color-text-primary); margin-bottom: 12px; height: 32px; overflow: hidden;">{{toUpperCase label}}</div>
-          <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
+          <div style="border: 1px solid #DBEAFE; background: #EFF6FF; border-radius: 6px; padding: 10px 4px; text-align: center;">
+            <div class="bold" style="font-size: 11px; color: #4B4DE8; text-transform: uppercase;">{{label}}</div>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1;">
             {{#each items}}
-            <span style="font-size: 8px; font-weight: 700; color: var(--color-text-light); border: 1px solid var(--color-divider); padding: 2px 6px; border-radius: 999px; background: var(--color-divider);">{{this}}</span>
+            <div style="background: white; border: 1px solid #E5E7EB; border-radius: 6px; padding: 10px 8px; text-align: center; flex-grow: 1; display: flex; align-items: center; justify-content: center;">
+              <div style="font-size: 10px; color: #1A1A2E; line-height: 1.3;">
+                {{this}}
+              </div>
+            </div>
             {{/each}}
           </div>
-          {{#unless @last}}
-          <div style="position: absolute; right: -12px; top: 50%; transform: translateY(-50%); z-index: 20; color: var(--color-border);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
-          </div>
-          {{/unless}}
         </div>
+        {{#if (ne @index 3)}}
+        <div style="width: 24px; display: flex; align-items: start; justify-content: center; padding-top: 10px; color: #4B4DE8; font-size: 14px; font-weight: 700;">›</div>
+        {{/if}}
         {{/each}}
       </div>
 
-      <div class="subsection-heading">SCORING METHODOLOGY</div>
-      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+      <div class="section-label">RISK SCORING METHODOLOGY</div>
+      <p class="subheading-muted" style="margin-bottom: 24px;">{{executionLifecycle.riskScoringMethodology.intro}}</p>
+      
+      <div class="grid-2" style="gap: 16px;">
         {{#each executionLifecycle.riskScoringMethodology.levels}}
-        <div style="background: white; border: 1px solid var(--color-border); border-left: 4px solid {{color}}; border-radius: 6px; padding: 16px;">
-          <div style="font-size: 13px; font-weight: 800; color: {{color}}; margin-bottom: 4px;">{{label}} <span style="font-weight: 500; font-size: 11px; color: var(--color-text-muted);">{{range}}</span></div>
-          <p style="font-size: 11px; color: var(--color-text-muted); line-height: 1.5;">{{description}}</p>
+        <div class="card" style="padding: 16px; border-left: 4px solid {{color}};">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span class="bold" style="font-size: 14px; color: {{color}};">{{label}}</span>
+            <span class="badge" style="background: #F3F4F6; color: #6B7280; font-size: 9px;">CVSS {{range}}</span>
+          </div>
+          <p style="font-size: 11px; color: #6B7280; line-height: 1.5;">{{description}}</p>
         </div>
         {{/each}}
       </div>
     </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{branding.footerCenter}}</div>
-      <span>Page 6 of 17</span>
-    </footer>
   </div>
 
   <!-- PAGE 7 — VULNERABILITY SUMMARY -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     <div class="page-content">
-      <h2 class="section-heading">4. Vulnerability Summary</h2>
+      <h2 class="section-heading">3. Vulnerability Summary</h2>
       
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+      <div class="grid-2" style="margin-bottom: 40px; gap: 48px;">
         <div>
-          <div class="subsection-heading">BY SEVERITY</div>
-          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
+          <div class="section-label">BY SEVERITY</div>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
             {{#each vulnerabilitySummary.bySeverity}}
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <span style="width: 60px; font-size: 10px; font-weight: 800; color: {{color}};">{{toUpperCase label}}</span>
-              <div style="flex: 1; height: 16px; background: var(--color-divider); border-radius: 4px; overflow: hidden;">
-                <div style="width: {{multiply count 10}}%; max-width: 100%; height: 100%; background: {{color}};"></div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div style="width: 50px; font-size: 11px; font-weight: 700; color: #4B5563;">{{label}}</div>
+              <div style="flex-grow: 1; height: 10px; background: #F3F4F6; border-radius: 5px; overflow: hidden;">
+                <div style="width: {{multiply count 10}}%; height: 100%; background: {{color}};"></div>
               </div>
-              <span style="width: 20px; font-size: 12px; font-weight: 800;">{{count}}</span>
+              <div style="width: 20px; font-size: 11px; font-weight: 800; text-align: right; color: #1A1A2E;">{{count}}</div>
             </div>
             {{/each}}
           </div>
         </div>
+
         <div>
-          <div class="subsection-heading">BY STATUS</div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;">
-            <div style="border: 1px solid var(--color-high); border-radius: 8px; padding: 12px; text-align: center;">
-              <div style="font-size: 24px; font-weight: 900; color: var(--color-high);">{{vulnerabilitySummary.byStatus.open}}</div>
-              <div style="font-size: 10px; font-weight: 800; color: var(--color-high); text-transform: uppercase;">Open</div>
+          <div class="section-label">BY STATUS</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+            <div style="background: #FFF5F5; border: 1px solid #FED7D7; border-radius: 8px; padding: 20px; text-align: center;">
+              <div class="bold" style="font-size: 28px; color: #E53E3E;">{{vulnerabilitySummary.byStatus.open}}</div>
+              <div style="font-size: 11px; font-weight: 700; color: #742A2A; text-transform: uppercase; margin-top: 4px;">Open</div>
             </div>
-            <div style="border: 1px solid var(--color-passed); border-radius: 8px; padding: 12px; text-align: center;">
-              <div style="font-size: 24px; font-weight: 900; color: var(--color-passed);">{{vulnerabilitySummary.byStatus.closed}}</div>
-              <div style="font-size: 10px; font-weight: 800; color: var(--color-passed); text-transform: uppercase;">Fixed</div>
+            <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 20px; text-align: center;">
+              <div class="bold" style="font-size: 28px; color: #16A34A;">{{vulnerabilitySummary.byStatus.closed}}</div>
+              <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase; margin-top: 4px;">Closed</div>
             </div>
           </div>
         </div>
       </div>
 
-      <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+      <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
         <thead>
-          <tr style="background: var(--color-divider); text-align: left;">
-            <th style="padding: 12px; border-radius: 6px 0 0 0;">FINDING</th>
-            <th style="padding: 12px; text-align: center;">CVSS</th>
-            <th style="padding: 12px; text-align: center;">SEVERITY</th>
-            <th style="padding: 12px; text-align: center; border-radius: 0 6px 0 0;">STATUS</th>
+          <tr style="border-bottom: 2px solid #F3F4F6;">
+            <th style="padding: 12px 8px; text-align: left; font-size: 10px; color: var(--color-brand-primary); text-transform: uppercase;">Finding Title</th>
+            <th style="padding: 12px 8px; text-align: center; font-size: 10px; color: var(--color-brand-primary); width: 60px; text-transform: uppercase;">Instances</th>
+            <th style="padding: 12px 8px; text-align: center; font-size: 10px; color: var(--color-brand-primary); width: 60px; text-transform: uppercase;">CVSS</th>
+            <th style="padding: 12px 8px; text-align: center; font-size: 10px; color: var(--color-brand-primary); width: 100px; text-transform: uppercase;">Severity</th>
+            <th style="padding: 12px 8px; text-align: right; font-size: 10px; color: var(--color-brand-primary); width: 100px; text-transform: uppercase;">Status</th>
           </tr>
         </thead>
         <tbody>
           {{#each vulnerabilitySummary.findings}}
-          <tr style="border-bottom: 1px solid var(--color-divider);">
-            <td style="padding: 12px; font-weight: 700; color: var(--color-text-primary);">{{title}}</td>
-            <td style="padding: 12px; text-align: center; font-family: var(--font-mono); font-weight: 700;">{{cvss}}</td>
-            <td style="padding: 12px; text-align: center;"><span class="badge badge-{{toLowerCase severity}}">{{severity}}</span></td>
-            <td style="padding: 12px; text-align: center;"><span class="badge {{#if (eq status "Open")}}badge-open{{else}}badge-passed{{/if}}">{{status}}</span></td>
+          <tr style="border-bottom: 1px solid #F3F4F6;">
+            <td style="padding: 12px 8px;">
+              <div class="bold" style="font-size: 13px; color: #1A1A2E;">{{title}}</div>
+            </td>
+            <td style="padding: 12px 8px; text-align: center; font-size: 12px; color: #374151;">{{instances}}</td>
+            <td style="padding: 12px 8px; text-align: center; font-size: 12px; font-weight: 700; color: #1A1A2E;">{{cvss}}</td>
+            <td style="padding: 12px 8px; text-align: center;">
+              <span class="badge badge-{{toLowerCase severity}}">{{severity}}</span>
+            </td>
+            <td style="padding: 12px 8px; text-align: right;">
+              <span class="badge badge-{{toLowerCase status}}">{{status}}</span>
+            </td>
           </tr>
           {{/each}}
         </tbody>
       </table>
     </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{branding.footerCenter}}</div>
-      <span>Page 7 of 17</span>
-    </footer>
   </div>
 
-  <!-- PAGE 8 — PF-001: SQL INJECTION (PART 1) -->
-  {{#with vulnerabilityDetails.high.[0]}}
+  <!-- VULNERABILITY DETAILS SECTION -->
+  {{#each vulnerabilityDetails.high}}
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{../branding.vendorName}}</span></div>
-      <div class="header-client">{{../branding.clientName}}</div>
-    </header>
     <div class="page-content">
-      <h2 class="section-heading">Vulnerability Detail: {{id}}</h2>
-      
-      <div class="vuln-card">
-        <div class="vuln-card-header">
-          <div style="font-size: 18px; font-weight: 900; color: var(--color-text-primary);">{{title}}</div>
-          <span class="badge badge-high">{{severity}}</span>
-        </div>
-        <div class="vuln-card-body">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
-            <div class="meta-item"><span class="meta-label">CVSS SCORE</span><span class="meta-value" style="color: var(--color-high);">{{cvssScore}}</span></div>
-            <div class="meta-item"><span class="meta-label">STATUS</span><span class="badge {{#if (eq status "Open")}}badge-open{{else}}badge-passed{{/if}}" style="width: fit-content;">{{status}}</span></div>
-          </div>
-          
-          <div class="subsection-heading">DESCRIPTION</div>
-          <p style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 24px;">{{description}}</p>
-          
-          <div style="background: var(--color-critical-bg); border-left: 4px solid var(--color-critical); padding: 16px; border-radius: 4px;">
-            <div style="font-size: 11px; font-weight: 800; color: var(--color-critical); margin-bottom: 4px; text-transform: uppercase;">IMPACT ANALYSIS</div>
-            <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">{{impact}}</p>
-          </div>
-        </div>
+      {{#if (eq @index 0)}}
+      <h2 class="section-heading" style="margin-bottom: 32px;">4. Vulnerability Details</h2>
+      {{/if}}
+
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+        <div style="width: 6px; height: 24px; background: #F97316; border-radius: 3px;"></div>
+        <div style="font-size: 15px; font-weight: 800; color: #F97316; letter-spacing: 0.05em;">HIGH SEVERITY</div>
       </div>
 
-      <div class="subsection-heading">AFFECTED ENDPOINTS</div>
-      <div style="background: var(--color-divider); padding: 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary);">
-        {{#each affectedEndpoints}}
-        <div style="margin-bottom: 4px;">• {{this}}</div>
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+        <span class="badge" style="background: #F3F4F6; color: #4B5563; font-family: var(--font-mono); font-size: 13px; border-radius: 4px; padding: 4px 10px;">{{id}}</span>
+        <h3 style="font-size: 20px; font-weight: 800; color: #1A1A2E; margin: 0;">{{title}}</h3>
+        <span class="badge badge-high" style="font-size: 10px;">HIGH</span>
+      </div>
+
+      {{#if affectedEndpoints.length}}
+      <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+        <div class="section-label" style="font-size: 9px; color: #6B7280; margin-bottom: 12px;">AFFECTED ENDPOINTS</div>
+        <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{affectedEndpoints.[0]}}</div>
+        {{#each (slice affectedEndpoints 1)}}
+        <div style="display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: #4B4DE8; margin-bottom: 4px;">
+          <span style="font-size: 12px;">↗</span> {{this}}
+        </div>
         {{/each}}
       </div>
-    </div>
-    <footer class="page-footer">
-      <span>{{../branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{../branding.footerCenter}}</div>
-      <span>Page 8 of 17</span>
-    </footer>
-  </div>
+      {{/if}}
 
-  <!-- PAGE 9 — PF-001 (PART 2: EVIDENCE & REMEDIATION) -->
-  <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{../branding.vendorName}}</span></div>
-      <div class="header-client">{{../branding.clientName}}</div>
-    </header>
-    <div class="page-content">
-      <div class="subsection-heading">EXPLOITATION STEPS</div>
-      <div style="margin-bottom: 32px;">
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">DESCRIPTION</div>
+      <p style="font-size: 13px; color: #374151; line-height: 1.6; margin-bottom: 24px;">{{description}}</p>
+
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">IMPACT</div>
+      <div style="background: #FFF5F5; border-left: 4px solid #F87171; border-radius: 4px; padding: 16px; margin-bottom: 24px;">
+        <p style="font-size: 13px; color: #374151; line-height: 1.6;">{{impact}}</p>
+      </div>
+
+      {{#if stepsToReproduce.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">STEPS TO REPRODUCE</div>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
         {{#each stepsToReproduce}}
-        <div class="step-item">
-          <div class="step-circle">{{add @index 1}}</div>
-          <div class="step-text">{{this}}</div>
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="flex: 0 0 22px; height: 22px; background: #DBEAFE; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #2563EB;">{{add @index 1}}</div>
+          <div style="font-size: 13px; color: #374151; line-height: 1.5; padding-top: 2px;">{{this}}</div>
         </div>
         {{/each}}
       </div>
+      {{/if}}
 
-      <div class="subsection-heading">EVIDENCE</div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+      {{#if evidence.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">EVIDENCE</div>
+      <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px;">
         {{#each evidence}}
-        <div class="evidence-box">
-          <div class="evidence-placeholder">IMAGE PLACEHOLDER [{{figId}}]</div>
-          <div style="font-size: 10px; font-weight: 700; color: var(--color-text-muted); text-align: center;">{{caption}}</div>
+        <div style="border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; background: #FFF;">
+          <div style="min-height: 180px; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            {{#if base64}}
+            <img src="data:image/jpeg;base64,{{base64}}" style="width: 100%; height: auto; display: block;" />
+            {{else}}
+            <div style="color: #10B981; font-family: var(--font-mono); font-size: 12px; opacity: 0.6;">[ SCREENSHOT PLACEHOLDER: {{figId}} ]</div>
+            {{/if}}
+          </div>
+          <div style="padding: 10px; text-align: center; font-size: 10px; font-weight: 600; color: #6B7280; font-style: italic; background: #F9FAFB; border-top: 1px solid #E5E7EB;">
+            {{figId}}: {{caption}}
+          </div>
         </div>
         {{/each}}
       </div>
+      {{/if}}
 
-      <div class="subsection-heading">REMEDIATION STRATEGY</div>
-      <div style="border: 1px solid var(--color-passed-border); background: var(--color-passed-bg); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
-        <ul style="list-style: none; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px;">
+        <div>
+          <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">CVSS SCORE</div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="badge" style="background: #FFF7ED; color: #F97316; border: 1px solid #FFEDD5; font-size: 13px; font-weight: 800;">{{cvssScore}} (HIGH)</span>
+            <span style="font-family: var(--font-mono); font-size: 10px; color: #6B7280; white-space: nowrap;">{{cvssVector}}</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">CWE ID</div>
+          <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: #1A1A2E; background: #F3F4F6; padding: 4px 8px; border-radius: 4px; display: inline-block;">
+            {{cweId}}: {{cweName}}
+          </div>
+        </div>
+      </div>
+
+      {{#if complianceFrameworks.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">COMPLIANCE FRAMEWORK IMPACTED</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; margin-bottom: 32px;">
+        {{#each complianceFrameworks}}
+        <div style="font-size: 11px; color: #1A1A2E; display: flex; align-items: center; gap: 8px;">
+          <span style="width: 4px; height: 4px; background: #1A1A2E; border-radius: 50%;"></span>
+          {{this}}
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      {{#if remediation.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">REMEDIATION</div>
+      <div style="background: #F0FDF4; border-radius: 8px; padding: 24px;">
+        <ul style="list-style: none; padding: 0; margin: 0;">
           {{#each remediation}}
-          <li style="margin-bottom: 8px; display: flex; gap: 8px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color: var(--color-passed); flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+          <li style="display: flex; gap: 12px; margin-bottom: 12px; font-size: 12px; color: #166534; line-height: 1.5;">
+            <span style="flex: 0 0 5px; height: 5px; background: #22C55E; border-radius: 50%; margin-top: 6px;"></span>
             {{this}}
           </li>
           {{/each}}
         </ul>
       </div>
+      {{/if}}
+    </div>
+  </div>
+  {{/each}}
 
-      <div class="subsection-heading">REGULATORY & COMPLIANCE MAPPING</div>
-      <div style="display: flex; flex-wrap: wrap;">
-        {{#each complianceFrameworks}}
-        <span class="compliance-tag">{{this}}</span>
+  {{#each vulnerabilityDetails.medium}}
+  <div class="report-page">
+    <div class="page-content">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+        <div style="width: 6px; height: 24px; background: #F59E0B; border-radius: 3px;"></div>
+        <div style="font-size: 15px; font-weight: 800; color: #F59E0B; letter-spacing: 0.05em;">MEDIUM SEVERITY</div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+        <span class="badge" style="background: #F3F4F6; color: #4B5563; font-family: var(--font-mono); font-size: 13px; border-radius: 4px; padding: 4px 10px;">{{id}}</span>
+        <h3 style="font-size: 20px; font-weight: 800; color: #1A1A2E; margin: 0;">{{title}}</h3>
+        <span class="badge badge-medium" style="font-size: 10px;">MEDIUM</span>
+      </div>
+
+      {{#if affectedEndpoints.length}}
+      <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+        <div class="section-label" style="font-size: 9px; color: #6B7280; margin-bottom: 12px;">AFFECTED ENDPOINTS</div>
+        <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{affectedEndpoints.[0]}}</div>
+        {{#each (slice affectedEndpoints 1)}}
+        <div style="display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: #4B4DE8; margin-bottom: 4px;">
+          <span style="font-size: 12px;">↗</span> {{this}}
+        </div>
         {{/each}}
       </div>
+      {{/if}}
+
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">DESCRIPTION</div>
+      <p style="font-size: 13px; color: #374151; line-height: 1.6; margin-bottom: 24px;">{{description}}</p>
+
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">IMPACT</div>
+      <div style="background: #FFFBEB; border-left: 4px solid #F59E0B; border-radius: 4px; padding: 16px; margin-bottom: 24px;">
+        <p style="font-size: 13px; color: #374151; line-height: 1.6;">{{impact}}</p>
+      </div>
+
+      {{#if stepsToReproduce.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">STEPS TO REPRODUCE</div>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
+        {{#each stepsToReproduce}}
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="flex: 0 0 22px; height: 22px; background: #DBEAFE; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #2563EB;">{{add @index 1}}</div>
+          <div style="font-size: 13px; color: #374151; line-height: 1.5; padding-top: 2px;">{{this}}</div>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      {{#if evidence.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">EVIDENCE</div>
+      <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px;">
+        {{#each evidence}}
+        <div style="border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; background: #FFF;">
+          <div style="height: 180px; background: #000; display: flex; align-items: center; justify-content: center;">
+            <div style="color: #10B981; font-family: var(--font-mono); font-size: 12px; opacity: 0.6;">[ SCREENSHOT PLACEHOLDER: {{figId}} ]</div>
+          </div>
+          <div style="padding: 10px; text-align: center; font-size: 10px; font-weight: 600; color: #6B7280; font-style: italic; background: #F9FAFB; border-top: 1px solid #E5E7EB;">
+            {{figId}}: {{caption}}
+          </div>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px;">
+        <div>
+          <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">CVSS SCORE</div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="badge" style="background: #FEFCE8; color: #B45309; border: 1px solid #FEF08A; font-size: 13px; font-weight: 800;">{{cvssScore}} (MEDIUM)</span>
+            <span style="font-family: var(--font-mono); font-size: 10px; color: #6B7280; white-space: nowrap;">{{cvssVector}}</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">CWE ID</div>
+          <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: #1A1A2E; background: #F3F4F6; padding: 4px 8px; border-radius: 4px; display: inline-block;">
+            {{#if cweId}}{{cweId}}: {{cweName}}{{else}}{{#each cweIds}}{{id}}: {{name}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}
+          </div>
+        </div>
+      </div>
+
+      {{#if complianceFrameworks.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">COMPLIANCE FRAMEWORK IMPACTED</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; margin-bottom: 32px;">
+        {{#each complianceFrameworks}}
+        <div style="font-size: 11px; color: #1A1A2E; display: flex; align-items: center; gap: 8px;">
+          <span style="width: 4px; height: 4px; background: #1A1A2E; border-radius: 50%;"></span>
+          {{this}}
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      {{#if remediation.length}}
+      <div class="section-label" style="font-size: 14px; margin-bottom: 12px;">REMEDIATION</div>
+      <div style="background: #F0FDF4; border-radius: 8px; padding: 24px;">
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          {{#each remediation}}
+          <li style="display: flex; gap: 12px; margin-bottom: 12px; font-size: 12px; color: #166534; line-height: 1.5;">
+            <span style="flex: 0 0 5px; height: 5px; background: #22C55E; border-radius: 50%; margin-top: 6px;"></span>
+            {{this}}
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/if}}
     </div>
-    <footer class="page-footer">
-      <span>{{../branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{../branding.footerCenter}}</div>
-      <span>Page 9 of 17</span>
-    </footer>
   </div>
-  {{/with}}
+  {{/each}}
 
-  <!-- PAGE 10 — REMAINING HIGH VULNERABILITIES -->
+  <!-- PAGE 13 — REMAINING FINDINGS OVERVIEW -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     <div class="page-content">
-      <h2 class="section-heading">4.1 Remaining High Findings</h2>
-      <p style="font-size: 13px; color: var(--color-text-muted); margin-top: -16px; margin-bottom: 24px;">Summary of additional high-severity vulnerabilities identified</p>
+      <h2 class="section-heading">Remaining Findings Overview</h2>
+      <p style="font-size: 13px; color: #6B7280; margin-top: -16px; margin-bottom: 24px;">The following findings were identified during the assessment. Detailed write-ups with evidence are available in the full appendix.</p>
 
-      {{#each (slice vulnerabilityDetails.high 1)}}
-      <div style="border: 1px solid var(--color-border); border-left: 4px solid var(--color-high); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <div style="font-family: var(--font-mono); font-weight: 700; color: var(--color-text-primary);">{{id}}: {{title}}</div>
-          <span class="badge badge-high">HIGH</span>
+      {{#each remainingFindingsOverview.groups}}
+      <div style="margin-bottom: 24px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <div style="width: 4px; height: 18px; background: {{#if (eq severity 'MEDIUM')}}#F59E0B{{else}}#3B82F6{{/if}}; border-radius: 2px;"></div>
+          <div style="font-size: 11px; font-weight: 800; color: {{#if (eq severity 'MEDIUM')}}#D97706{{else}}#2563EB{{/if}}; letter-spacing: 0.12em; text-transform: uppercase;">{{groupLabel}}</div>
         </div>
-        <p style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6;">{{description}}</p>
-        <div style="margin-top: 12px; font-size: 11px; color: var(--color-text-secondary);">
-          <strong>IMPACT:</strong> {{impact}}
+        {{#each findings}}
+        <div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 11px 16px; margin-bottom: 7px; background: #fff;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; background: #F3F4F6; color: #374151; padding: 2px 8px; border-radius: 4px;">{{id}}</span>
+              <span style="font-size: 12px; font-weight: 700; color: #1A1A2E;">{{title}}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+              <span style="font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: {{#if (eq severity 'MEDIUM')}}#FEF3C7{{else if (eq severity 'HIGH')}}#FEE2E2{{else}}#DBEAFE{{/if}}; color: {{#if (eq severity 'MEDIUM')}}#D97706{{else if (eq severity 'HIGH')}}#DC2626{{else}}#1D4ED8{{/if}};">{{severity}}</span>
+              <span style="font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: {{#if (eq status 'Open')}}#FEF2F2{{else}}#F0FDF4{{/if}}; color: {{#if (eq status 'Open')}}#DC2626{{else}}#16A34A{{/if}};">{{status}}</span>
+            </div>
+          </div>
+          <div style="font-size: 11px; color: #6B7280;">
+            <strong>CVSS:</strong> {{cvss}}&nbsp;&nbsp;
+            <strong>Instances:</strong> {{instances}}&nbsp;&nbsp;
+            <strong>Category:</strong> {{category}}
+          </div>
         </div>
+        {{/each}}
       </div>
       {{/each}}
     </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{branding.footerCenter}}</div>
-      <span>Page 10 of 17</span>
-    </footer>
   </div>
 
-  <!-- PAGE 11 — PF-002: BROKEN ACCESS CONTROL (PART 1) -->
-  {{#with vulnerabilityDetails.medium.[0]}}
+  <!-- PAGE 14 — REGULATORY READINESS (NIST 800-53, CSF 2.0, CIS) -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{../branding.vendorName}}</span></div>
-      <div class="header-client">{{../branding.clientName}}</div>
-    </header>
     <div class="page-content">
-      <h2 class="section-heading">Vulnerability Detail: {{id}}</h2>
-      
-      <div class="vuln-card">
-        <div class="vuln-card-header">
-          <div style="font-size: 18px; font-weight: 900; color: var(--color-text-primary);">{{title}}</div>
-          <span class="badge badge-medium">{{severity}}</span>
-        </div>
-        <div class="vuln-card-body">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
-            <div class="meta-item"><span class="meta-label">CVSS SCORE</span><span class="meta-value" style="color: var(--color-medium);">{{this.cvssScore}}</span></div>
-            <div class="meta-item"><span class="meta-label">STATUS</span><span class="badge {{#if (eq this.status "Open")}}badge-open{{else}}badge-passed{{/if}}" style="width: fit-content;">{{this.status}}</span></div>
-          </div>
-          
-          <div class="subsection-heading">DESCRIPTION</div>
-          <p style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 24px;">{{this.description}}</p>
-          
-          <div style="background: var(--color-medium-bg); border-left: 4px solid var(--color-medium); padding: 16px; border-radius: 4px;">
-            <div style="font-size: 11px; font-weight: 800; color: var(--color-medium); margin-bottom: 4px; text-transform: uppercase;">IMPACT ANALYSIS</div>
-            <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">{{this.impact}}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer class="page-footer">
-      <span>{{../branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{../branding.footerCenter}}</div>
-      <span>Page 11 of 17</span>
-    </footer>
-  </div>
+      <h2 class="section-heading">5. Regulatory Readiness</h2>
+      <p style="font-size: 13px; color: #6B7280; margin-top: -16px; margin-bottom: 20px;">Maps identified vulnerabilities to compliance standards relevant to the client.</p>
 
-  <!-- PAGE 12 — PF-002 (PART 2: EVIDENCE & REMEDIATION) -->
-  <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{../branding.vendorName}}</span></div>
-      <div class="header-client">{{../branding.clientName}}</div>
-    </header>
-    <div class="page-content">
-      <div class="subsection-heading">EXPLOITATION STEPS</div>
-      <div style="margin-bottom: 32px;">
-        {{#each stepsToReproduce}}
-        <div class="step-item">
-          <div class="step-circle">{{add @index 1}}</div>
-          <div class="step-text">{{this}}</div>
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{regulatoryReadiness.nistSP80053.label}}</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-bottom: 24px;">
+        {{#each regulatoryReadiness.nistSP80053.columns}}
+        <div>
+          <div style="display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #E5E7EB; padding: 5px 0; margin-bottom: 2px;">
+            <span style="font-size: 9px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.08em;">CONTROL ID</span>
+            <span style="font-size: 9px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.08em;">STATUS</span>
+          </div>
+          {{#each this}}
+          <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid #F9FAFB; padding: 6px 0;">
+            <span style="font-size: 11px; color: #374151;"><strong style="color: #1A1A2E; margin-right: 4px; font-size: 10px;">{{id}}:</strong>{{title}}</span>
+            <span style="font-size: 8px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; background: {{#if (eq status 'HIGH')}}#FEE2E2{{else if (eq status 'MEDIUM')}}#FEF3C7{{else if (eq status 'LOW')}}#DBEAFE{{else}}#D1FAE5{{/if}}; color: {{#if (eq status 'HIGH')}}#B91C1C{{else if (eq status 'MEDIUM')}}#D97706{{else if (eq status 'LOW')}}#1D4ED8{{else}}#065F46{{/if}};">{{status}}</span>
+          </div>
+          {{/each}}
         </div>
         {{/each}}
       </div>
 
-      <div class="subsection-heading">REMEDIATION STRATEGY</div>
-      <div style="border: 1px solid var(--color-passed-border); background: var(--color-passed-bg); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
-        <ul style="list-style: none; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">
-          {{#each remediation}}
-          <li style="margin-bottom: 8px; display: flex; gap: 8px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color: var(--color-passed); flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
-            {{this}}
-          </li>
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{regulatoryReadiness.nistCSF20.label}}</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 24px;">
+        {{#each regulatoryReadiness.nistCSF20.domains}}
+        <div style="border: 1px solid #E5E7EB; border-radius: 6px; padding: 10px 12px;">
+          <div style="font-size: 10px; font-weight: 800; color: #4B4DE8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em;">{{category}}</div>
+          {{#each controls}}
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 4px;">
+            <span style="font-size: 10px; color: #374151; line-height: 1.3;">{{title}}</span>
+            <span style="font-size: 8px; font-weight: 800; text-transform: uppercase; padding: 2px 5px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; background: {{#if (eq status 'HIGH')}}#FEE2E2{{else if (eq status 'MEDIUM')}}#FEF3C7{{else if (eq status 'LOW')}}#DBEAFE{{else}}#D1FAE5{{/if}}; color: {{#if (eq status 'HIGH')}}#B91C1C{{else if (eq status 'MEDIUM')}}#D97706{{else if (eq status 'LOW')}}#1D4ED8{{else}}#065F46{{/if}};">{{status}}</span>
+          </div>
+          {{/each}}
+        </div>
+        {{/each}}
+      </div>
+
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{regulatoryReadiness.cisControlsV81.label}}</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px;">
+        {{#each regulatoryReadiness.cisControlsV81.columns}}
+        <div>
+          <div style="display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #E5E7EB; padding: 5px 0; margin-bottom: 2px;">
+            <span style="font-size: 9px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.08em;">CONTROL</span>
+            <span style="font-size: 9px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.08em;">STATUS</span>
+          </div>
+          {{#each this}}
+          <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid #F9FAFB; padding: 6px 0;">
+            <span style="font-size: 11px; color: #374151;"><strong style="color: #1A1A2E; margin-right: 4px; font-size: 10px;">{{id}}</strong> {{title}}</span>
+            <span style="font-size: 8px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; background: {{#if (eq status 'HIGH')}}#FEE2E2{{else if (eq status 'MEDIUM')}}#FEF3C7{{else if (eq status 'LOW')}}#DBEAFE{{else}}#D1FAE5{{/if}}; color: {{#if (eq status 'HIGH')}}#B91C1C{{else if (eq status 'MEDIUM')}}#D97706{{else if (eq status 'LOW')}}#1D4ED8{{else}}#065F46{{/if}};">{{status}}</span>
+          </div>
+          {{/each}}
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 15 — REGULATORY READINESS CONT. (OWASP, NIST 800-228, ISO 27034) -->
+  <div class="report-page">
+    <div class="page-content">
+      <h2 class="section-heading">Regulatory Readiness (continued)</h2>
+
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{regulatoryReadiness.owaspASVS.label}}</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-bottom: 24px;">
+        {{#each regulatoryReadiness.owaspASVS.columns}}
+        <div>
+          <div style="display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #E5E7EB; padding: 5px 0; margin-bottom: 2px;">
+            <span style="font-size: 9px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.08em;">VERIFICATION ITEM</span>
+            <span style="font-size: 9px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.08em;">STATUS</span>
+          </div>
+          {{#each this}}
+          <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid #F9FAFB; padding: 6px 0;">
+            <span style="font-size: 11px; color: #374151;"><strong style="color: #1A1A2E; margin-right: 4px; font-size: 10px;">{{id}}:</strong>{{title}}</span>
+            <span style="font-size: 8px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; background: {{#if (eq status 'HIGH')}}#FEE2E2{{else if (eq status 'MEDIUM')}}#FEF3C7{{else if (eq status 'LOW')}}#DBEAFE{{else}}#D1FAE5{{/if}}; color: {{#if (eq status 'HIGH')}}#B91C1C{{else if (eq status 'MEDIUM')}}#D97706{{else if (eq status 'LOW')}}#1D4ED8{{else}}#065F46{{/if}};">{{status}}</span>
+          </div>
+          {{/each}}
+        </div>
+        {{/each}}
+      </div>
+
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{regulatoryReadiness.nistSP800228.label}}</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px;">
+        {{#each regulatoryReadiness.nistSP800228.sections}}
+        <div style="border: 1px solid #E5E7EB; border-radius: 6px; padding: 10px 12px;">
+          <div style="font-size: 10px; font-weight: 800; color: #4B4DE8; margin-bottom: 8px;">{{section}}</div>
+          {{#each controls}}
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 4px;">
+            <span style="font-size: 10px; color: #374151; line-height: 1.3;">{{title}}</span>
+            <span style="font-size: 8px; font-weight: 800; text-transform: uppercase; padding: 2px 5px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; background: {{#if (eq status 'HIGH')}}#FEE2E2{{else if (eq status 'MEDIUM')}}#FEF3C7{{else if (eq status 'LOW')}}#DBEAFE{{else}}#D1FAE5{{/if}}; color: {{#if (eq status 'HIGH')}}#B91C1C{{else if (eq status 'MEDIUM')}}#D97706{{else if (eq status 'LOW')}}#1D4ED8{{else}}#065F46{{/if}};">{{status}}</span>
+          </div>
+          {{/each}}
+        </div>
+        {{/each}}
+      </div>
+
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{regulatoryReadiness.iso27034.label}}</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        {{#each regulatoryReadiness.iso27034.sections}}
+        <div style="border: 1px solid #E5E7EB; border-radius: 6px; padding: 10px 12px;">
+          <div style="font-size: 10px; font-weight: 800; color: #4B4DE8; margin-bottom: 8px;">{{section}}</div>
+          {{#each controls}}
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 4px;">
+            <span style="font-size: 10px; color: #374151; line-height: 1.3;">{{title}}</span>
+            <span style="font-size: 8px; font-weight: 800; text-transform: uppercase; padding: 2px 5px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; background: {{#if (eq status 'HIGH')}}#FEE2E2{{else if (eq status 'MEDIUM')}}#FEF3C7{{else if (eq status 'LOW')}}#DBEAFE{{else}}#D1FAE5{{/if}}; color: {{#if (eq status 'HIGH')}}#B91C1C{{else if (eq status 'MEDIUM')}}#D97706{{else if (eq status 'LOW')}}#1D4ED8{{else}}#065F46{{/if}};">{{status}}</span>
+          </div>
+          {{/each}}
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 16 — DISCOVERED SERVICES & ENDPOINTS -->
+  <div class="report-page">
+    <div class="page-content">
+      <h2 class="section-heading">{{discoveredServices.heading}}</h2>
+
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{discoveredServices.subdomains.subHeading}}</div>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 12px;">
+        <thead>
+          <tr style="background: #F9FAFB; border-bottom: 2px solid #E5E7EB;">
+            <th style="padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; font-size: 11px;">Subdomain</th>
+            <th style="padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; font-size: 11px;">HTTP Status</th>
+            <th style="padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; font-size: 11px;">Technology</th>
+            <th style="padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; font-size: 11px;">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each discoveredServices.subdomains.rows}}
+          <tr style="border-bottom: 1px solid #F3F4F6;">
+            <td style="padding: 9px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #4B4DE8;">{{subdomain}}</td>
+            <td style="padding: 9px 12px; font-weight: 800; font-size: 11px; color: {{#if (eq httpStatus '200 LIVE')}}#16A34A{{else if (eq httpStatus '302 LIVE')}}#2563EB{{else}}#DC2626{{/if}};">{{httpStatus}}</td>
+            <td style="padding: 9px 12px; color: #374151; font-size: 11px;">{{technology}}</td>
+            <td style="padding: 9px 12px; color: #6B7280; font-size: 11px;">{{notes}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{discoveredServices.apiEndpoints.subHeading}}</div>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 12px;">
+        <thead>
+          <tr style="background: #F9FAFB; border-bottom: 2px solid #E5E7EB;">
+            <th style="padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; font-size: 11px;">Endpoint</th>
+            <th style="padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; font-size: 11px; width: 70px;">Risk</th>
+            <th style="padding: 9px 12px; text-align: left; font-weight: 700; color: #374151; font-size: 11px;">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each discoveredServices.apiEndpoints.rows}}
+          <tr style="border-bottom: 1px solid #F3F4F6;">
+            <td style="padding: 9px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #374151;">{{endpoint}}</td>
+            <td style="padding: 9px 12px; font-weight: 800; font-size: 11px; color: {{#if (eq risk 'HIGH')}}#DC2626{{else if (eq risk 'MEDIUM')}}#D97706{{else}}#2563EB{{/if}}; text-transform: uppercase;">{{risk}}</td>
+            <td style="padding: 9px 12px; color: #6B7280; font-size: 11px;">{{notes}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+
+      <div style="font-size: 15px; font-weight: 800; color: #4B4DE8; margin-bottom: 12px;">{{discoveredServices.housekeeping.subHeading}}</div>
+      <div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 18px 24px; background: #FAFAFA;">
+        <ul style="list-style: disc; padding-left: 20px; margin: 0;">
+          {{#each discoveredServices.housekeeping.items}}
+          <li style="font-size: 12px; color: #374151; margin-bottom: 8px; line-height: 1.5;">{{this}}</li>
           {{/each}}
         </ul>
       </div>
-
-      <div class="subsection-heading">REGULATORY & COMPLIANCE MAPPING</div>
-      <div style="display: flex; flex-wrap: wrap;">
-        {{#each complianceFrameworks}}
-        <span class="compliance-tag">{{this}}</span>
-        {{/each}}
-      </div>
     </div>
-    <footer class="page-footer">
-      <span>{{../branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{../branding.footerCenter}}</div>
-      <span>Page 12 of 17</span>
-    </footer>
-  </div>
-  {{/with}}
-
-  <!-- PAGE 13 — REMAINING MEDIUM VULNERABILITIES -->
-  <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
-    <div class="page-content">
-      <h2 class="section-heading">4.2 Remaining Medium Findings</h2>
-      <p style="font-size: 13px; color: var(--color-text-muted); margin-top: -16px; margin-bottom: 24px;">Summary of additional medium-severity vulnerabilities identified during testing</p>
-
-      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-        <thead>
-          <tr style="background: var(--color-divider); text-align: left;">
-            <th style="padding: 12px; border-radius: 6px 0 0 0;">ID</th>
-            <th style="padding: 12px;">TITLE</th>
-            <th style="padding: 12px; text-align: center; border-radius: 0 6px 0 0;">CVSS</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{#each remainingFindings.medium}}
-          <tr style="border-bottom: 1px solid var(--color-divider);">
-            <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700;">{{id}}</td>
-            <td style="padding: 12px; font-weight: 700;">{{title}}</td>
-            <td style="padding: 12px; text-align: center; font-family: var(--font-mono);">{{cvss}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-    </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{branding.footerCenter}}</div>
-      <span>Page 13 of 17</span>
-    </footer>
-  </div>
-
-  <!-- PAGE 14 — REGULATORY READINESS (NIST 800-53) -->
-  <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
-    <div class="page-content">
-      <h2 class="section-heading">6. Regulatory Readiness</h2>
-      <div class="subsection-heading">{{regulatoryReadiness.nistSP80053.title}} (REV 5)</div>
-      <p style="font-size: 11px; color: var(--color-text-muted); margin-bottom: 24px;">Mapping of technical vulnerabilities to federal security controls for <strong>{{branding.clientName}}</strong></p>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px;">
-        {{#each regulatoryReadiness.nistSP80053.controls}}
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-divider); padding: 8px 0; font-size: 10px;">
-          <div style="display: flex; gap: 8px;">
-            <span style="font-family: var(--font-mono); font-weight: 800; color: var(--color-brand-primary);">{{id}}</span>
-            <span style="color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;">{{name}}</span>
-          </div>
-          <span class="badge {{#if (eq this.status "PASSED")}}badge-passed{{else}}{{#if (eq this.status "HIGH")}}badge-critical{{else}}badge-medium{{/if}}{{/if}}" style="font-size: 8px; padding: 1px 6px;">{{this.status}}</span>
-        </div>
-        {{/each}}
-      </div>
-    </div>
-    <footer class="page-footer">
-      <span>{{@root.branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{@root.branding.footerCenter}}</div>
-      <span>Page 14 of 17</span>
-    </footer>
-  </div>
-
-  <!-- PAGE 15 — REGULATORY READINESS (OTHERS) -->
-  <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
-    <div class="page-content">
-      <h2 class="section-heading">6. Regulatory Readiness (Cont.)</h2>
-      
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
-        <div>
-          <div class="subsection-heading">{{regulatoryReadiness.nistCSF20.title}}</div>
-          {{#each regulatoryReadiness.nistCSF20.domains}}
-          <div style="margin-bottom: 16px;">
-            <div style="font-size: 11px; font-weight: 800; color: var(--color-text-primary); border-left: 3px solid var(--color-brand-primary); padding-left: 8px; margin-bottom: 6px; background: var(--color-divider);">{{domain}}</div>
-            {{#each items}}
-            <div style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px; padding-left: 12px;">
-              <span>{{name}}</span>
-              <span style="font-weight: 800; color: {{#if (eq status "PASSED")}}var(--color-passed){{else}}var(--color-medium){{/if}};">{{status}}</span>
-            </div>
-            {{/each}}
-          </div>
-          {{/each}}
-        </div>
-        <div>
-          <div class="subsection-heading">{{regulatoryReadiness.owaspAsvs.title}} (V4.0.3)</div>
-          {{#each regulatoryReadiness.owaspAsvs.domains}}
-          <div style="margin-bottom: 16px;">
-            <div style="font-size: 11px; font-weight: 800; color: var(--color-text-primary); border-left: 3px solid var(--color-brand-primary); padding-left: 8px; margin-bottom: 6px; background: var(--color-divider);">{{domain}}</div>
-            {{#each items}}
-            <div style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px; padding-left: 12px;">
-              <span>{{name}}</span>
-              <span style="font-weight: 800; color: {{#if (eq status "PASSED")}}var(--color-passed){{else}}var(--color-medium){{/if}};">{{status}}</span>
-            </div>
-            {{/each}}
-          </div>
-          {{/each}}
-        </div>
-      </div>
-    </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{branding.footerCenter}}</div>
-      <span>Page 15 of 17</span>
-    </footer>
-  </div>
-
-  <!-- PAGE 16 — DISCOVERED SERVICES -->
-  <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
-    <div class="page-content">
-      <h2 class="section-heading">7. Discovered Services</h2>
-      <p style="font-size: 13px; color: var(--color-text-muted); margin-top: -16px; margin-bottom: 32px;">Surfaces and technical identification for {{branding.clientName}} infrastructure</p>
-
-      <div class="subsection-heading">SUBDOMAIN ENUMERATION</div>
-      <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 40px;">
-        <thead>
-          <tr style="background: var(--color-divider); text-align: left;">
-            <th style="padding: 12px; border-radius: 6px 0 0 0;">SUBDOMAIN</th>
-            <th style="padding: 12px;">STATUS</th>
-            <th style="padding: 12px;">TECH STACK</th>
-            <th style="padding: 12px; border-radius: 0 6px 0 0;">REMARKS</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{#each @root.discoveredServices.subdomains}}
-          <tr style="border-bottom: 1px solid var(--color-divider);">
-            <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--color-brand-primary);">{{this.subdomain}}</td>
-            <td style="padding: 12px;"><span style="font-weight: 800; color: #3B82F6;">{{this.httpStatus}}</span></td>
-            <td style="padding: 12px; font-family: var(--font-mono);">{{this.technology}}</td>
-            <td style="padding: 12px; color: var(--color-text-muted);">{{this.notes}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-        {{#each discoveredServices.apiEndpoints}}
-        <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; background: #F9FAFB;">
-          <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--color-text-primary); margin-bottom: 6px;">{{endpoint}}</div>
-          <div style="display: flex; gap: 12px; align-items: center;">
-            <span class="badge {{#if (eq risk "HIGH")}}badge-high{{else}}badge-medium{{/if}}" style="font-size: 8px;">{{risk}} RISK</span>
-            <span style="font-size: 11px; color: var(--color-text-muted);">{{notes}}</span>
-          </div>
-        </div>
-        {{/each}}
-      </div>
-    </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{branding.footerCenter}}</div>
-      <span>Page 16 of 17</span>
-    </footer>
   </div>
 
   <!-- PAGE 17 — ABOUT EMULATEAI -->
   <div class="report-page">
-    <header class="page-header">
-      <div class="header-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>{{branding.vendorName}}</span></div>
-      <div class="header-client">{{branding.clientName}}</div>
-    </header>
     <div class="page-content">
       <h2 class="section-heading">About EmulateAI</h2>
       <p style="font-size: 15px; color: var(--color-text-secondary); line-height: 1.8; margin-top: -8px; margin-bottom: 40px;">{{@root.aboutEmulateAI.intro}}</p>
@@ -973,11 +1021,6 @@ body { font-family: var(--font-sans); color: var(--color-text-primary); backgrou
         <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 4px;">{{@root.aboutEmulateAI.website}}</div>
       </div>
     </div>
-    <footer class="page-footer">
-      <span>{{branding.footerLeft}}</span>
-      <div class="footer-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{branding.footerCenter}}</div>
-      <span>Page 17 of 17</span>
-    </footer>
   </div>
 
 </body>
